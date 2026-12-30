@@ -68,7 +68,7 @@ h1{font:400 clamp(70px,min(14svh,12vw),128px)/1 var(--disp)}
 blockquote{margin:20px 0 0;font-weight:700;font-size:20px;line-height:1.6;text-indent:-.5em}
 .dashi p{margin-top:10px;font-size:16px;line-height:1.75}
 .dashi .who{font-size:15px;color:#5c4a42}
-.snd{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.snd{display:block;width:calc(100% - 44px);height:44px;margin-top:14px}
 .dashi .wide{grid-column:1/-1}.wide h3{min-height:220px}.wide>div{display:flex;flex-direction:column;justify-content:center}
 .wide blockquote{font-size:clamp(20px,2.4vw,30px);max-width:26em}
 
@@ -88,13 +88,26 @@ button:hover{background:#fff}
 .figs dt{font-size:15px}
 .figs dd{font:400 clamp(38px,5.4vw,64px)/1.15 var(--disp);color:var(--ki)}
 .figs small{font-size:.45em}
-.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
-.road li{writing-mode:vertical-rl;height:112px;width:100%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;letter-spacing:.12em;line-height:1;background:#3a2a24;border-radius:3px}
-.road .end{background:none;border:2px solid #8d7a71}
-.road .home{background:var(--ki);color:var(--sumi)}
-.road .goal{background:var(--shu)}
-.key{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:22px;font-size:15px}
-.key i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.kan{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(40px,5vw,64px)}
+.kan .figs{margin-bottom:0}
+.shuku{columns:2;column-gap:clamp(28px,5vw,72px)}
+.shuku li{display:grid;grid-template-columns:28px 9.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:76px;padding:8px 0;border-top:1px solid #5b463d;break-inside:avoid;font-size:16px;line-height:1.5}
+.no{font-weight:700;font-size:15px;color:#c9b8ae}
+.st strong{display:block;font-weight:700;font-size:20px;line-height:1.35}
+.st span{font-size:15px;color:#d8cac1}
+.shuku .home strong,.shuku .goal strong{color:var(--ki)}
+.shots{display:flex;flex-wrap:wrap;gap:8px}
+.shuku .shots{flex-wrap:nowrap}
+.shot{display:block;cursor:zoom-in}
+.shots .shot{flex:none;width:60px;height:60px;border-radius:3px;overflow:hidden}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shot:hover img{filter:brightness(1.12)}
+.kyo{font:400 26px/1.3 var(--disp);margin:44px 0 10px}.kyo+p{max-width:44em}
+.view{border:0;padding:0;margin:auto;background:var(--sumi);color:#fff;max-width:min(94vw,1100px);max-height:94dvh;overflow:auto}
+.view::backdrop{background:rgba(29,19,16,.86)}
+.view img{display:block;max-width:100%;max-height:calc(94dvh - 84px);margin:auto}
+.view div{position:sticky;bottom:0;background:var(--sumi);display:flex;gap:20px;align-items:center;justify-content:space-between;padding:12px 16px;line-height:1.5}
+.view button{margin:0;flex:none}
 
 /* 経歴 */
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center}
@@ -110,11 +123,18 @@ figure{margin:0}figure img{width:100%;display:block}figcaption{font-size:15px;ma
 .nen>h2{margin-bottom:28px}
 .nen section{display:grid;grid-template-columns:clamp(120px,16vw,200px) minmax(0,1fr);border-top:2px solid var(--sumi);padding:20px 0 24px}
 .nen h3{font:400 clamp(26px,3vw,38px)/1.2 var(--disp)}
+.nen h3 small{font:700 15px/1.5 "Zen Kaku Gothic New",sans-serif;margin-top:6px}
+.years{position:static;background:none;color:inherit;padding:0;flex-wrap:wrap;gap:8px;margin-bottom:36px;overflow:visible}
+.years a,.years a:first-child{min-height:44px;margin:0;padding:0 14px;font-size:16px;border:2px solid var(--sumi);border-radius:4px}
+.years a:hover{background:var(--sumi);color:#fff}
+.nen .shots{margin:8px 0 4px}.nen .shots .shot{width:84px;height:84px}
+.kei{margin-top:14px;padding:12px 16px;background:#f6efe6;font-size:15px;line-height:1.65}
+.kei b{margin-right:1em}.kei span{display:block;color:#5c4a42}
 .nen ul{columns:2;column-gap:40px}
 .nen li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:7px 0;break-inside:avoid;font-size:16px;line-height:1.55}
 .nen li span{font-size:15px;color:#5c4a42;padding-top:1px}
 .nen i{font-style:normal;display:inline-block}
-.nen small{display:block;font-size:14px;color:#5c4a42}
+.nen li div{word-break:auto-phrase}.nen small{display:block;font-size:14px;color:#5c4a42}
 .nen .big div{font-weight:700;color:var(--shu)}.nen .big small{font-weight:500}
 .nen section:first-of-type ul{columns:1}.nen section:first-of-type li{grid-template-columns:13em minmax(0,1fr)}
 
@@ -123,7 +143,7 @@ figure{margin:0}figure img{width:100%;display:block}figcaption{font-size:15px;ma
 .tel:hover{color:var(--shu-d)}
 .mail{display:inline-flex;align-items:center;min-height:52px;margin-top:14px;padding:12px 26px;border-radius:4px;background:var(--sumi);color:#fff;font-weight:700;text-decoration:none}
 .mail:hover{background:var(--shu)}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px)}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px)}
 .links li{border-top:2px solid var(--sumi);padding-top:14px;font-size:16px;line-height:1.7}.links b{display:block;font-size:18px}
 footer{background:var(--sumi);color:#fff}
 .maku{height:34px;background:repeating-linear-gradient(90deg,var(--sumi) 0 60px,var(--moegi) 60px 120px,#d9601f 120px 180px)}
@@ -137,13 +157,13 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
   .name{writing-mode:horizontal-tb;order:-1;gap:4px;padding:28px 20px 22px}
   h1{font-size:min(17.4vw,110px)}.name p{padding:0;font-size:17px}
   .hero .ph{aspect-ratio:1/1.02}.hero .ph img{object-position:48% 50%}
-  .koujou,.dashi,.two,.trip,.links{grid-template-columns:minmax(0,1fr)}
+  .koujou,.dashi,.two,.trip,.links,.kan{grid-template-columns:minmax(0,1fr)}
   .toy{height:auto}.toy .txt{position:static;width:auto;padding:52px 20px 20px}
   .toy svg{position:static;display:block;width:100%;height:auto;overflow:hidden}
-  .road{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
-  .road li{height:100px;font-size:16px}
+  .shuku{columns:1}.shuku li{grid-template-columns:26px minmax(0,1fr) auto}
+  .shuku .ev{grid-column:2;grid-row:2}.shuku .shots{grid-column:3;grid-row:1/3}
   .facts div{grid-template-columns:5.5em minmax(0,1fr)}
-  .nen section{grid-template-columns:minmax(0,1fr);gap:8px}.nen ul{columns:1}
+  .nen section{grid-template-columns:minmax(0,1fr);gap:8px}.nen h3 small{display:inline;margin-left:12px}.nen ul{columns:1}
   .nen section:first-of-type li{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#fan,#bunch{transition:none}}
@@ -177,8 +197,8 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 <li style="--c:#2f6b3c"><h3>ガマの油売り</h3><div><a class="vid" href="https://www.youtube.com/watch?v=mc6KFhSsaUQ" data-v="mc6KFhSsaUQ" aria-label="ガマの油売りの動画を再生"><img src="img/gama.jpg" alt="袴に高下駄、刀を差したガマの油売りの舘助" loading="lazy"><span>動画を見る</span></a><blockquote>「１枚が２枚、２枚が４枚、４枚が～」</blockquote><p>古典大道芸の大締め。2002年、筑波山ガマの油売り全国大会優秀賞。</p><p class="who">一般向け</p></div></li>
 <li style="--c:#1d1310"><h3>大道易学辻口上</h3><div><a class="vid" href="https://www.youtube.com/watch?v=EGCXGzdW_Dc" data-v="EGCXGzdW_Dc" aria-label="大道易学辻口上の動画を再生"><img src="https://i.ytimg.com/vi/EGCXGzdW_Dc/hqdefault.jpg" alt="大道易学「六魔」の動画" loading="lazy"><span>動画を見る</span></a><blockquote>「天に軌道があるが如く、人にはそれぞれ運命がある～」</blockquote><p>人生の悩み、吉凶禍福、開運についての説明。易者の辻占い「六魔」。</p><p class="who">中年女性が好む演目</p></div></li>
 <li style="--c:#23508a"><h3>物売り声の今昔</h3><div><a class="vid" href="https://www.youtube.com/watch?v=w7aYU1zB7cI" data-v="w7aYU1zB7cI" aria-label="物売り声の今昔の動画を再生"><img src="https://i.ytimg.com/vi/w7aYU1zB7cI/hqdefault.jpg" alt="物売り声の動画" loading="lazy"><span>動画を見る</span></a><blockquote>「金魚～金魚～」</blockquote><p>江戸末期から現代まで。お客様の要望により、約70種類の売り声。</p><p class="who">年配者が懐かしむ演目</p></div></li>
-<li style="--c:#9d1d0e"><h3>南京玉簾れ</h3><div><div class="pic"><img src="img/tamasudare.jpg" alt="旅籠の前で玉簾を掲げる舘助" loading="lazy"></div><blockquote>「あ～さて、さて、さては南京玉簾れ～」</blockquote><p>みなさんがお賑やかしに、御手拍子を宜しくお願いします。</p><p class="who">一般向け</p><a class="snd" href="http://tanoshiyakansuke.web.fc2.com/nankintamasudare.mp3">音を聴く</a></div></li>
-<li style="--c:#2f6b3c"><h3>獅子舞い</h3><div><div class="pic cut"><img src="img/shishimai.jpg" alt="唐草模様の衣装で獅子頭を持つ舘助" loading="lazy"></div><p>正月、祝儀の時の縁起物。</p><a class="snd" href="http://tanoshiyakansuke.web.fc2.com/shishimai.mp3">音を聴く</a></div></li>
+<li style="--c:#9d1d0e"><h3>南京玉簾れ</h3><div><div class="pic"><img src="img/tamasudare.jpg" alt="旅籠の前で玉簾を掲げる舘助" loading="lazy"></div><blockquote>「あ～さて、さて、さては南京玉簾れ～」</blockquote><p>みなさんがお賑やかしに、御手拍子を宜しくお願いします。</p><p class="who">一般向け</p><audio class="snd" controls preload="none" src="nankintamasudare.mp3" aria-label="音を聴く"></audio></div></li>
+<li style="--c:#2f6b3c"><h3>獅子舞い</h3><div><div class="pic cut"><img src="img/shishimai.jpg" alt="唐草模様の衣装で獅子頭を持つ舘助" loading="lazy"></div><p>正月、祝儀の時の縁起物。</p><audio class="snd" controls preload="none" src="shishimai.mp3" aria-label="音を聴く"></audio></div></li>
 <li class=wide style="--c:#c62b17"><h3>婆さん売り</h3><div><blockquote>「この美しい昔のお姉さん、何故美しいのか？実は昔、モデルをやっていた～」</blockquote><p>会場より年配の女性1名様、壇上に。</p></div></li>
   </ul>
 </div></section>
@@ -232,14 +252,76 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 </section>
 
 <section class="band sumi" id="tokaido"><div class="in">
-  <h2>東海道五十三次、全宿場で公演。</h2>
-  <p class="lead">宿場から宿場へ、大道芸で巡るライフワーク。2019年11月、平塚宿で全宿場を踏破しました。<br><a href="https://www.chunichi.co.jp/article/41555">中日新聞の記事</a></p>
-  <dl class="figs">
-    <div><dt>公演した宿場</dt><dd>53<small> 宿</small></dd></div>
-    <div><dt>かけた歳月</dt><dd><small>足かけ </small>20<small> 年</small></dd></div>
-  </dl>
-  <ol class="road" id="road" aria-label="東海道の宿場"></ol>
-  <p class="key"><span><i style="background:#ffc81e"></i>浜松宿（地元）</span><span><i style="background:#c62b17"></i>平塚宿（最後の公演地）</span></p>
+  <div class="kan">
+    <div>
+      <h2>東海道五十三次、全宿場で公演。</h2>
+      <p class="lead">旧東海道の宿場で大道芸を行う事を、道楽（ライフワーク）にしてきました。東海道400年祭の2001年1月、新居宿を皮切りに、2019年11月の平塚宿を最後に。日本橋から京三条大橋まで、足掛け20年の道楽大道芸の旅でした。</p>
+      <dl class="figs">
+        <div><dt>公演した宿場</dt><dd>53<small> 宿</small></dd></div>
+        <div><dt>かけた歳月</dt><dd><small>足掛け </small>20<small> 年</small></dd></div>
+      </dl>
+    </div>
+    <figure><a class="shot" href="img/r/201911-1.jpg" data-cap="平塚宿にて、東海道五十三次全宿完了"><img src="img/r/201911-1.jpg" alt="「祝 東海道五十三次全宿完了！」の横断幕を持つ舘助と仲間たち" loading="lazy"></a><figcaption>2019年11月、平塚宿にて全宿完了</figcaption></figure>
+  </div>
+  <ol class="shuku">
+<li><b class="no"></b><div class="st"><strong>日本橋</strong><span>2014年6月</span></div><div class="ev">1丁目四辻（飛込み）</div><div class="shots"><a class="shot" href="img/r/d00.jpg" data-cap="日本橋 証明書"><img src="img/t/d00.jpg" width="168" height="168" alt="日本橋 証明書" loading="lazy"></a></div></li>
+<li><b class="no">1</b><div class="st"><strong>品川</strong><span>2014年9月</span></div><div class="ev">品川宿場祭り</div><div class="shots"><a class="shot" href="img/r/d01.jpg" data-cap="品川宿 ポスター"><img src="img/t/d01.jpg" width="168" height="168" alt="品川宿 ポスター" loading="lazy"></a></div></li>
+<li><b class="no">2</b><div class="st"><strong>川崎</strong><span>2015年1月</span></div><div class="ev">一行寺 お閻魔様お開帳</div><div class="shots"><a class="shot" href="img/r/d02.jpg" data-cap="川崎宿 ポスター"><img src="img/t/d02.jpg" width="168" height="168" alt="川崎宿 ポスター" loading="lazy"></a></div></li>
+<li><b class="no">3</b><div class="st"><strong>神奈川</strong><span>2016年6月</span></div><div class="ev">潮田神社祭礼</div></li>
+<li><b class="no">4</b><div class="st"><strong>保土ヶ谷</strong><span>2014年10月</span></div><div class="ev">保土ヶ谷宿場祭り</div><div class="shots"><a class="shot" href="img/r/d04.jpg" data-cap="保土ヶ谷宿 宿場祭りの飾り"><img src="img/t/d04.jpg" width="168" height="168" alt="保土ヶ谷宿 宿場祭りの飾り" loading="lazy"></a></div></li>
+<li><b class="no">5</b><div class="st"><strong>戸塚</strong><span>2017年10月</span></div><div class="ev">とつか宿場まつり</div></li>
+<li><b class="no">6</b><div class="st"><strong>藤沢</strong><span>2011年10月</span></div><div class="ev">遊行寺福祉まつり</div><div class="shots"><a class="shot" href="img/r/d06.jpg" data-cap="藤沢宿 証明書"><img src="img/t/d06.jpg" width="168" height="168" alt="藤沢宿 証明書" loading="lazy"></a></div></li>
+<li class="goal"><b class="no">7</b><div class="st"><strong>平塚</strong><span>2019年11月</span></div><div class="ev">第14回 平塚商業まつり</div><div class="shots"><a class="shot" href="img/r/201911-1.jpg" data-cap="平塚宿 全宿完了の記念写真"><img src="img/t/201911-1.jpg" width="168" height="168" alt="平塚宿 全宿完了の記念写真" loading="lazy"></a><a class="shot" href="img/r/201911.jpg" data-cap="平塚宿 新聞記事"><img src="img/t/201911.jpg" width="168" height="168" alt="平塚宿 新聞記事" loading="lazy"></a></div></li>
+<li><b class="no">8</b><div class="st"><strong>大磯</strong><span>2012年11月</span></div><div class="ev">大磯宿場祭り</div><div class="shots"><a class="shot" href="img/r/d08.jpg" data-cap="大磯宿 証明書"><img src="img/t/d08.jpg" width="168" height="168" alt="大磯宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">9</b><div class="st"><strong>小田原</strong><span>2010年11月</span></div><div class="ev">小田原城公園</div><div class="shots"><a class="shot" href="img/r/d09.jpg" data-cap="小田原宿 証明書"><img src="img/t/d09.jpg" width="168" height="168" alt="小田原宿 証明書" loading="lazy"></a><a class="shot" href="img/r/d09-2.jpg" data-cap="小田原宿 小田原城ののぼり"><img src="img/t/d09-2.jpg" width="168" height="168" alt="小田原宿 小田原城ののぼり" loading="lazy"></a></div></li>
+<li><b class="no">10</b><div class="st"><strong>箱根</strong><span>2012年8月</span></div><div class="ev">箱根関所</div><div class="shots"><a class="shot" href="img/r/d10.jpg" data-cap="箱根宿 箱根関所のパンフレット"><img src="img/t/d10.jpg" width="168" height="168" alt="箱根宿 箱根関所のパンフレット" loading="lazy"></a></div></li>
+<li><b class="no">11</b><div class="st"><strong>三島</strong><span>2001年3月</span></div><div class="ev">三島大宿場祭り</div><div class="shots"><a class="shot" href="img/r/d11.jpg" data-cap="三島宿 証明書"><img src="img/t/d11.jpg" width="168" height="168" alt="三島宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">12</b><div class="st"><strong>沼津</strong><span>2007年5月</span></div><div class="ev">キラメッセ沼津</div></li>
+<li><b class="no">13</b><div class="st"><strong>原</strong><span>2001年5月</span></div><div class="ev">長興寺 子供泣き相撲</div><div class="shots"><a class="shot" href="img/r/d13.jpg" data-cap="原宿 証明書"><img src="img/t/d13.jpg" width="168" height="168" alt="原宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">14</b><div class="st"><strong>吉原</strong><span>2001年10月</span></div><div class="ev">吉原宿場祭り</div></li>
+<li><b class="no">15</b><div class="st"><strong>蒲原</strong><span>2001年8月</span></div><div class="ev">ゆめ宿場 蒲原ゆめ祭り</div><div class="shots"><a class="shot" href="img/r/d15.jpg" data-cap="蒲原宿 チラシ"><img src="img/t/d15.jpg" width="168" height="168" alt="蒲原宿 チラシ" loading="lazy"></a></div></li>
+<li><b class="no">16</b><div class="st"><strong>由比</strong><span>2001年10月</span></div><div class="ev">由比宿祭り</div><div class="shots"><a class="shot" href="img/r/d16.jpg" data-cap="由比宿 証明書"><img src="img/t/d16.jpg" width="168" height="168" alt="由比宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">17</b><div class="st"><strong>興津</strong><span>2001年2月</span></div><div class="ev">興津宿場祭り</div><div class="shots"><a class="shot" href="img/r/d17.jpg" data-cap="興津宿 パンフレット"><img src="img/t/d17.jpg" width="168" height="168" alt="興津宿 パンフレット" loading="lazy"></a></div></li>
+<li><b class="no">18</b><div class="st"><strong>江尻</strong><span>2002年10月</span></div><div class="ev">岡地区連合自治会</div></li>
+<li><b class="no">19</b><div class="st"><strong>府中</strong><span>2001年10月</span></div><div class="ev">地域伝統芸能全国フェスティバル</div><div class="shots"><a class="shot" href="img/r/d19.jpg" data-cap="府中宿 チラシ"><img src="img/t/d19.jpg" width="168" height="168" alt="府中宿 チラシ" loading="lazy"></a></div></li>
+<li><b class="no">20</b><div class="st"><strong>丸子</strong><span>2001年9月</span></div><div class="ev">駿河匠宿</div></li>
+<li><b class="no">21</b><div class="st"><strong>岡部</strong><span>2001年5月</span></div><div class="ev">旅篭屋 柏屋資料館</div><div class="shots"><a class="shot" href="img/r/d21.jpg" data-cap="岡部宿 証明書"><img src="img/t/d21.jpg" width="168" height="168" alt="岡部宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">22</b><div class="st"><strong>藤枝</strong><span>2001年10月</span></div><div class="ev">藤枝大祭</div><div class="shots"><a class="shot" href="img/r/d22.jpg" data-cap="藤枝宿 証明書"><img src="img/t/d22.jpg" width="168" height="168" alt="藤枝宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">23</b><div class="st"><strong>島田</strong><span>2001年5月</span></div><div class="ev">蓬莱橋ぼんぼり祭り</div><div class="shots"><a class="shot" href="img/r/d23.jpg" data-cap="島田宿 証明書"><img src="img/t/d23.jpg" width="168" height="168" alt="島田宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">24</b><div class="st"><strong>金谷</strong><span>2001年8月</span></div><div class="ev">金谷宿 和の祭典</div><div class="shots"><a class="shot" href="img/r/d24.jpg" data-cap="金谷宿 証明書"><img src="img/t/d24.jpg" width="168" height="168" alt="金谷宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">25</b><div class="st"><strong>日坂</strong><span>2001年9月</span></div><div class="ev">事任八幡大祭</div><div class="shots"><a class="shot" href="img/r/d25.jpg" data-cap="日坂宿 お礼の手紙"><img src="img/t/d25.jpg" width="168" height="168" alt="日坂宿 お礼の手紙" loading="lazy"></a></div></li>
+<li><b class="no">26</b><div class="st"><strong>掛川</strong><span>2001年5月</span></div><div class="ev">掛川城下祭り</div><div class="shots"><a class="shot" href="img/r/d26.jpg" data-cap="掛川宿 チラシ"><img src="img/t/d26.jpg" width="168" height="168" alt="掛川宿 チラシ" loading="lazy"></a></div></li>
+<li><b class="no">27</b><div class="st"><strong>袋井</strong><span>2001年10月</span></div><div class="ev">ふくろいどまん中祭り</div><div class="shots"><a class="shot" href="img/r/d27.jpg" data-cap="袋井宿 証明書"><img src="img/t/d27.jpg" width="168" height="168" alt="袋井宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">28</b><div class="st"><strong>見附</strong><span>2003年6月</span></div><div class="ev">見附大名祭り</div><div class="shots"><a class="shot" href="img/r/d28.jpg" data-cap="見附宿 江戸風俗大賞の賞状"><img src="img/t/d28.jpg" width="168" height="168" alt="見附宿 江戸風俗大賞の賞状" loading="lazy"></a><a class="shot" href="img/r/i20030601.jpg" data-cap="見附宿 チラシ"><img src="img/t/i20030601.jpg" width="168" height="168" alt="見附宿 チラシ" loading="lazy"></a></div></li>
+<li class="home"><b class="no">29</b><div class="st"><strong>浜松</strong><span>2001年4月</span></div><div class="ev">フラワーパーク TV生中継</div></li>
+<li><b class="no">30</b><div class="st"><strong>舞坂</strong><span>2001年10月</span></div><div class="ev">海上大名祭り</div><div class="shots"><a class="shot" href="img/r/d30.jpg" data-cap="舞坂宿 証明書"><img src="img/t/d30.jpg" width="168" height="168" alt="舞坂宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">31</b><div class="st"><strong>新居</strong><span>2001年1～12月</span></div><div class="ev">1年間 きらく横丁</div><div class="shots"><a class="shot" href="img/r/d31.jpg" data-cap="新居宿 新聞記事"><img src="img/t/d31.jpg" width="168" height="168" alt="新居宿 新聞記事" loading="lazy"></a></div></li>
+<li><b class="no">32</b><div class="st"><strong>白須賀</strong><span>2001年1月</span></div><div class="ev">おんやど白須賀</div><div class="shots"><a class="shot" href="img/r/d32.jpg" data-cap="白須賀宿 新聞記事"><img src="img/t/d32.jpg" width="168" height="168" alt="白須賀宿 新聞記事" loading="lazy"></a></div></li>
+<li><b class="no">33</b><div class="st"><strong>二川</strong><span>2006年6月</span></div><div class="ev">少林寺豊橋東道院</div><div class="shots"><a class="shot" href="img/r/d33.jpg" data-cap="二川宿 証明書"><img src="img/t/d33.jpg" width="168" height="168" alt="二川宿 証明書" loading="lazy"></a></div></li>
+<li><b class="no">34</b><div class="st"><strong>吉田</strong><span>2009年7月</span></div><div class="ev">吉田城公園（飛込み）</div></li>
+<li><b class="no">35</b><div class="st"><strong>御油</strong><span>2007年7月</span></div><div class="ev">松並木資料館</div></li>
+<li><b class="no">36</b><div class="st"><strong>赤坂</strong><span>2007年7月</span></div><div class="ev">旅篭大橋屋前（飛込み）</div><div class="shots"><a class="shot" href="img/r/d36.jpg" data-cap="赤坂宿 旅篭の前で玉簾"><img src="img/t/d36.jpg" width="168" height="168" alt="赤坂宿 旅篭の前で玉簾" loading="lazy"></a></div></li>
+<li><b class="no">37</b><div class="st"><strong>藤川</strong><span>2001年9月</span></div><div class="ev">藤川宿場祭り</div><div class="shots"><a class="shot" href="img/r/d37.jpg" data-cap="藤川宿 パンフレット"><img src="img/t/d37.jpg" width="168" height="168" alt="藤川宿 パンフレット" loading="lazy"></a></div></li>
+<li><b class="no">38</b><div class="st"><strong>岡崎</strong><span>2007年10月</span></div><div class="ev">岡崎ストーンフェア</div><div class="shots"><a class="shot" href="img/r/d38.jpg" data-cap="岡崎宿 パンフレット"><img src="img/t/d38.jpg" width="168" height="168" alt="岡崎宿 パンフレット" loading="lazy"></a></div></li>
+<li><b class="no">39</b><div class="st"><strong>知立</strong><span>2007年10月</span></div><div class="ev">知立神社境内</div><div class="shots"><a class="shot" href="img/r/d39.jpg" data-cap="知立宿 チラシ"><img src="img/t/d39.jpg" width="168" height="168" alt="知立宿 チラシ" loading="lazy"></a></div></li>
+<li><b class="no">40</b><div class="st"><strong>鳴海</strong><span>2013年3月</span></div><div class="ev">大高緑地公園</div></li>
+<li><b class="no">41</b><div class="st"><strong>宮</strong><span>2012年5月</span></div><div class="ev">東海道宮宿会議</div></li>
+<li><b class="no">42</b><div class="st"><strong>桑名</strong><span>2018年6月</span></div><div class="ev">三八の市</div></li>
+<li><b class="no">43</b><div class="st"><strong>四日市</strong><span>2006年3月</span></div><div class="ev">笑って笑って大道芸</div><div class="shots"><a class="shot" href="img/r/d43.jpg" data-cap="四日市宿 新聞記事"><img src="img/t/d43.jpg" width="168" height="168" alt="四日市宿 新聞記事" loading="lazy"></a></div></li>
+<li><b class="no">44</b><div class="st"><strong>石薬師</strong><span>2006年9月</span></div><div class="ev">江島老人会</div></li>
+<li><b class="no">45</b><div class="st"><strong>庄野</strong><span>2018年10月</span></div><div class="ev">東海道シンポジウム 庄野宿大会</div></li>
+<li><b class="no">46</b><div class="st"><strong>亀山</strong><span>2007年12月</span></div><div class="ev">亀山PA</div></li>
+<li><b class="no">47</b><div class="st"><strong>関</strong><span>2000年12月</span></div><div class="ev">関 道の駅</div></li>
+<li><b class="no">48</b><div class="st"><strong>坂下</strong><span>2007年12月</span></div><div class="ev">鈴鹿馬子唄会館</div><div class="shots"><a class="shot" href="img/r/d48.jpg" data-cap="坂下宿 鈴鹿馬子唄の歌詞"><img src="img/t/d48.jpg" width="168" height="168" alt="坂下宿 鈴鹿馬子唄の歌詞" loading="lazy"></a></div></li>
+<li><b class="no">49</b><div class="st"><strong>土山</strong><span>2013年10月</span></div><div class="ev">土山宿場祭り 伝馬館</div><div class="shots"><a class="shot" href="img/r/d49.jpg" data-cap="土山宿 土山宿場まつりの舞台"><img src="img/t/d49.jpg" width="168" height="168" alt="土山宿 土山宿場まつりの舞台" loading="lazy"></a></div></li>
+<li><b class="no">50</b><div class="st"><strong>水口</strong><span>2007年12月</span></div><div class="ev">五十鈴神社 一里塚前（飛込み）</div></li>
+<li><b class="no">51</b><div class="st"><strong>石部</strong><span>2014年10月</span></div><div class="ev">石部宿場祭り</div></li>
+<li><b class="no">52</b><div class="st"><strong>草津</strong><span>2017年11月</span></div><div class="ev">草津宿場まつり</div></li>
+<li><b class="no">53</b><div class="st"><strong>大津</strong><span>2017年5月</span></div><div class="ev">三井寺「千団子まつり」</div></li>
+<li><b class="no"></b><div class="st"><strong>京 三条大橋</strong><span>2018年8月</span></div><div class="ev">三条大橋 鴨川公園</div></li>
+  </ol>
+  <h3 class="kyo">京街道</h3>
+  <p>大津から大阪へ続く宿場では、2012年11月に枚方宿の枚方メッセ「東海道宿駅会議」で公演。伏見、淀、守口、大阪高麗橋（京橋）は未公演です。</p>
 </div></section>
 
 <section class="band white" id="keireki"><div class="in">
@@ -247,9 +329,9 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
     <img src="img/profile.jpg" alt="遠州喜楽座の半纏姿でバナナを掲げる舘助" loading="lazy">
     <div>
       <h2>楽し家舘助</h2>
-      <p>たのしや かんすけ。少年の頃より大道商人や呼込み口上に興味を持ち、元その道のプロ（家業人）より口上、売り方のイロハを教わる。</p>
+      <p>たのしや かんすけ。少年の頃より大道商人や呼込み口上に興味を持ち、元その道のプロ（稼業人）より口上、売り方のイロハを教わる。</p>
       <dl class="facts">
-        <div><dt>所属</dt><dd>遠州喜楽座（浜松市）代表<br>大道芸研究会（東京）会員<br>NPO法人そら（名古屋市）賛助会員</dd></div>
+        <div><dt>所属</dt><dd>遠州喜楽座（浜松市）初代代表。2024年5月解散<br>大道芸研究会（東京）会員<br>NPO法人そら（名古屋市）賛助会員</dd></div>
         <div><dt>認定</dt><dd>東京都公認ヘブンアーティスト</dd></div>
         <div><dt>活動地</dt><dd>中部、関東</dd></div>
         <div><dt>在住</dt><dd>静岡県浜松市</dd></div>
@@ -258,28 +340,209 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
   </div>
   <div class="trip">
     <figure><img src="img/swiss.jpg" alt="雪山を背に玉簾を掲げる舘助" loading="lazy"><figcaption>スイス、ゴルナーグラード山頂3135mにて（2006年）</figcaption></figure>
-    <figure><img src="img/hitodakari.jpg" alt="大勢の観客に囲まれた大道芸の舞台" loading="lazy"><figcaption>浜名湖競艇場ニューイヤーカップ（2003年）</figcaption></figure>
+    <figure><img src="img/hitodakari.jpg" alt="大勢の観客に囲まれた大道芸の舞台" loading="lazy"><figcaption>浜名湖競艇場「ニューイヤーカップ」</figcaption></figure>
   </div>
   <div class="nen"><h2>これまでの歩み</h2>
-<section><h3>はじまり</h3><ul><li><span>少年の頃より</span><div>大道商人や呼込み口上に興味を持つ</div></li><li><span>1990年頃<i>（40～50歳代頃）</i></span><div>元その道のプロ(家業人)より口上、売り方のイロハを教わる</div></li><li><span>1997年7月<i>（54歳）</i></span><div>東京大道芸研究会に入会<small>東京都</small></div></li><li><span>1998年11月<i>（55歳）</i></span><div>SBS学苑にて南京玉簾を受講<small>静岡県浜松市</small></div></li></ul></section>
-<section><h3>2000</h3><ul><li class="big"><span>7月20日<i>（57歳）</i></span><div>楽し家舘助を命名 大道芸研究会会長 岩佐泰延(易学士)鑑定</div></li><li><span>10月</span><div>総本山少林寺ダルマ祭<small>香川県多度津町</small></div></li><li><span>11月11日</span><div>2001東海道400年祭プレイベント マスコミ取材多数<small>静岡県静岡駅コンコース</small></div></li><li><span>12月6日</span><div>FMハローラジオ出演<small>静岡県浜松市</small></div></li><li class="big"><span>12月6日</span><div>大道芸「遠州喜楽座」結成 初代代表に就任<small>静岡県浜松市</small></div></li><li><span>この年まで</span><div>計24か所31回、ガマの油売り22回 南京玉簾7回 バナナの叩き売り2回<small>静岡 茨城 香川 広島 15市町村廻る</small></div></li></ul></section>
-<section><h3>2001</h3><ul><li><span>1月<i>（58歳）</i></span><div>きらく市 毎月第4日曜日 12月迄1年間行う<small>静岡県湖西市新居町</small></div></li><li><span>5月</span><div>掛川城下祭り<small>静岡県掛川市</small></div></li><li><span>9月</span><div>藤川宿場まつり<small>愛知県岡崎市藤川町</small></div></li><li><span>10月14日</span><div>グランシップ「全国伝統文化フェスティバル」<small>静岡県静岡市</small></div></li><li class="big"><span>11月3日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20011103.jpg">静岡大道芸SBSカップ準優勝</a><small>静岡市</small></div></li><li><span>11月25日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20011125.jpg">民俗芸能今昔物語り</a><small>静岡県富士市</small></div></li></ul></section>
-<section><h3>2002</h3><ul><li class="big"><span>2月16日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20020216.jpg">東海道400年祭終了。優良賞受賞（賞状）</a><small>静岡県</small></div></li><li><span>5月3日</span><div>戦国掛川城下まつり<small>静岡県掛川市</small></div></li><li class="big"><span>8月4日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20020804.jpg">ガマの油売り全国大会優秀賞</a><small>茨城県 筑波山</small></div></li></ul></section>
-<section><h3>2003</h3><ul><li><span>1月1日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/FH030014.JPG">浜名湖競艇場ニューイヤーカップ</a><small>静岡県新居町</small></div></li><li><span>6月1日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20030601.jpg">見附宿大名まつり</a><small>静岡県磐田市</small></div></li><li><span>10月</span><div>総本山少林寺だるま祭り<small>香川県多度津町</small></div></li><li><span>10月24日</span><div>田原町産業まつり<small>愛知県田原町</small></div></li></ul></section>
-<section><h3>2004</h3><ul><li><span>1月</span><div><a href="http://www.kuretake.jp/">ホテル呉竹荘専属イベント始る</a><small>浜松市</small></div></li><li><span>4月14日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20040414.JPG">浜名湖国際園芸花博覧会</a><small>静岡県浜松市</small></div></li><li><span>9月19日</span><div>パフォーマンスフェスティバル<small>静岡県熱海市</small></div></li><li class="big"><span>10月10日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20041010.jpg">バナナの叩き売り全国大会</a><small>福岡県門司区</small></div></li></ul></section>
-<section><h3>2005</h3><ul><li><span>5月1日</span><div>尾道港まつり<small>広島県尾道市</small></div></li><li><span>6月11日</span><div>輪島朝市<small>石川県輪島市</small></div></li><li class="big"><span>8月6日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20050806.jpg">旧静岡県74市町村公演終了</a><small>静岡県榛原町</small></div></li><li><span>9月19日</span><div>座布団片手に大道芸<small>三重県菰野町</small></div></li></ul></section>
-<section><h3>2006</h3><ul><li><span>3月30日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20060330.jpg">笑って笑って大道芸</a><small>三重県四日市</small></div></li><li class="big"><span>7月11日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20060711.JPG">ゴルナーグラード山頂3135mにて</a><small>スイス</small></div></li><li><span>8月6日</span><div>御殿場陸上競技場<small>静岡県御殿場市</small></div></li></ul></section>
-<section><h3>2007</h3><ul><li><span>3月27日</span><div>唐人お吉まつり<small>静岡県下田市</small></div></li><li><span>3月30日</span><div>みそまつり<small>長野市 すや亀</small></div></li><li><span>6月12日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20070612.JPG">台北駅前 遠州喜楽座研修旅行</a><small>台湾</small></div></li><li><span>10月7日</span><div>高知競馬場まつり<small>高知県高知市</small></div></li></ul></section>
-<section><h3>2008</h3><ul><li><span>4月10日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20080410.jpg">花も団子も蔵開き</a><small>長野県須坂市</small></div></li><li><span>9月21日</span><div>朗らか天狗<small>三重県湯の山</small></div></li><li><span>10月19日</span><div>大須サンデー大道芸<small>名古屋市</small></div></li></ul></section>
-<section><h3>2009</h3><ul><li><span>8月</span><div>菊川夜市<small>静岡県菊川市</small></div></li><li><span>10月</span><div>モザイカルチャー花博<small>静岡県浜松市</small></div></li></ul></section>
-<section><h3>2010</h3><ul><li><span>4月3日</span><div>鵜の森公園桜祭り<small>三重県四日市</small></div></li><li><span>4月11日</span><div>小田原城公園<small>神奈川県小田原市</small></div></li><li><span>10月24日</span><div>菅原神社祭り<small>東京都板橋区</small></div></li></ul></section>
-<section><h3>2011</h3><ul><li><span>10月23日</span><div>遊行寺福祉まつり<small>神奈川県藤沢市</small></div></li><li><span>11月19日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20111119.JPG">寅さん記念館</a><small>東京都葛飾区柴又</small></div></li><li><span>11月27日</span><div><a href="http://www.edo-tokyo-museum.or.jp/">江戸東京博物館</a><small>東京都墨田区</small></div></li></ul></section>
-<section><h3>2012</h3><ul><li><span>1月</span><div>高尾山口ケーブルカー駅前<small>東京 八王子</small></div></li><li><span>3月2日</span><div>SBSラジオ生出演<small>静岡県</small></div></li><li><span>8月15日</span><div>霊山新町納涼祭<small>福島県伊達市</small></div></li><li><span>8月20日</span><div>箱根関所<small>神奈川県箱根町</small></div></li><li><span>11月10日</span><div>枚方メッセ<small>大阪 枚方市</small></div></li></ul></section>
-<section><h3>2013</h3><ul><li><span>8月12日</span><div>大道芸研究会講師<small>東京都大森</small></div></li><li><span>8月26日</span><div>大鋸自治会<small>神奈川県藤沢市</small></div></li><li><span>10月6日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20131006.JPG">土山宿場祭り</a><small>滋賀県甲賀市</small></div></li></ul></section>
-<section><h3>2014</h3><ul><li><span>8月3日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20140803.JPG">大蒲田祭り</a><small>東京都蒲田</small></div></li><li><span>9月28日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20140928.jpg">品川宿場まつり</a><small>東京都品川</small></div></li><li><span>10月13日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20141013.jpg">保土ヶ谷宿場祭り</a><small>横浜市保土ヶ谷</small></div></li><li><span>10月18日</span><div>石部宿場まつり<small>滋賀県草津市</small></div></li></ul></section>
-<section><h3>2015</h3><ul><li><span>1月11日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20150111.jpeg">一行寺お閻魔様縁日</a><small>神奈川県川崎市</small></div></li><li><span>4月26日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20150426.JPG">家康楽市</a><small>静岡県浜松市</small></div></li><li><span>5月3日</span><div>一条公家行列 藤祭り<small>高知県四万十市</small></div></li></ul></section>
-<section><h3>2016</h3><ul><li><span>1月10日</span><div>バナナ<small>東京都大田文化の森</small></div></li><li><span>5月29日</span><div>大草尋常笑楽校<small>愛知県幸田町</small></div></li></ul></section>
-<section><h3>2019</h3><ul><li class="big"><span>11月</span><div>東海道五十三次、全宿場公演を達成<small>平塚宿</small></div></li></ul></section>
+<nav class="years" aria-label="年を選ぶ"><a href="#y0">はじまり</a><a href="#y2000">2000</a><a href="#y2001">2001</a><a href="#y2002">2002</a><a href="#y2003">2003</a><a href="#y2004">2004</a><a href="#y2005">2005</a><a href="#y2006">2006</a><a href="#y2007">2007</a><a href="#y2008">2008</a><a href="#y2009">2009</a><a href="#y2010">2010</a><a href="#y2011">2011</a><a href="#y2012">2012</a><a href="#y2013">2013</a><a href="#y2014">2014</a><a href="#y2015">2015</a><a href="#y2016">2016</a><a href="#y2017">2017</a><a href="#y2018">2018</a><a href="#y2019">2019</a><a href="#y2020">2020</a><a href="#y2021">2021</a><a href="#y2022">2022</a><a href="#y2023">2023</a><a href="#y2024">2024</a></nav>
+<section id="y0"><h3>はじまり</h3><div><ul>
+<li><span>少年の頃より</span><div>大道商人の呼び込み口上に興味を持つ</div></li>
+<li><span>1990年頃<i>（40～50代頃）</i></span><div>元その道のプロ（稼業人）より口上、売り方のイロハを教わる</div></li>
+<li><span>1997年7月<i>（54歳）</i></span><div>東京大道芸研究会に入会<small>東京都</small></div></li>
+<li><span>1998年11月<i>（55歳）</i></span><div>SBS学苑にて南京玉簾を受講<small>静岡県浜松市</small></div></li>
+</ul>
+</div></section>
+<section id="y2000"><h3>2000<small>平成12年 57歳</small></h3><div><ul>
+<li class=big><span>7月</span><div>楽し家舘助を命名。大道芸研究会会長 岩佐泰延（易学士）鑑定</div></li>
+<li><span>10月</span><div>総本山少林寺 ダルマ祭<small>香川県多度津町</small></div></li>
+<li><span>11月</span><div>2001東海道400年祭プレイベント。マスコミ取材多数<small>静岡駅コンコース</small><div class="shots"><a class="shot" href="img/r/200111-1.jpg" data-cap="2000年 東海道400年祭PRの新聞記事"><img src="img/t/200111-1.jpg" width="168" height="168" alt="2000年 東海道400年祭PRの新聞記事" loading="lazy"></a><a class="shot" href="img/r/200012.jpg" data-cap="2000年 東海道四〇〇年祭「この指とまれ」パンフレット"><img src="img/t/200012.jpg" width="168" height="168" alt="2000年 東海道四〇〇年祭「この指とまれ」パンフレット" loading="lazy"></a></div></div></li>
+<li class=big><span>12月</span><div>大道芸「遠州喜楽座」結成。初代代表に就任<small>静岡県浜松市</small></div></li>
+</ul><p class="kei"><b>この年まで 24か所31回</b>静岡、茨城、香川、広島の15市町村<span>ガマの油売り22、南京玉簾7、バナナの叩き売り2</span></p>
+</div></section>
+<section id="y2001"><h3>2001<small>平成13年 58歳</small></h3><div><ul>
+<li><span>1月</span><div>きらく市。毎月第4日曜、12月まで1年間行う<small>静岡県新居町</small><div class="shots"><a class="shot" href="img/r/200101.jpg" data-cap="2001年 東海道四〇〇年祭 祭事暦"><img src="img/t/200101.jpg" width="168" height="168" alt="2001年 東海道四〇〇年祭 祭事暦" loading="lazy"></a></div></div></li>
+<li><span>5月</span><div>掛川城下祭り<small>静岡県掛川市</small></div></li>
+<li><span>9月</span><div>藤川宿場まつり<small>愛知県藤川町</small></div></li>
+<li><span>10月</span><div>グランシップ「地域伝統芸能全国フェスティバル」<small>静岡県静岡市</small><div class="shots"><a class="shot" href="img/r/200110.jpg" data-cap="2001年 チラシ"><img src="img/t/200110.jpg" width="168" height="168" alt="2001年 チラシ" loading="lazy"></a></div></div></li>
+<li><span>11月</span><div>民俗芸能今昔物語<small>静岡県富士市</small><div class="shots"><a class="shot" href="img/r/i20011125.jpg" data-cap="2001年 東海道芸能今昔物語のチラシ"><img src="img/t/i20011125.jpg" width="168" height="168" alt="2001年 東海道芸能今昔物語のチラシ" loading="lazy"></a></div></div></li>
+<li class=big><span>11月</span><div>SBSカップ準優勝<small>静岡県静岡市</small><div class="shots"><a class="shot" href="img/r/200111.jpg" data-cap="2001年 SBSしずおかカップ2001 準優勝の盾"><img src="img/t/200111.jpg" width="168" height="168" alt="2001年 SBSしずおかカップ2001 準優勝の盾" loading="lazy"></a></div></div></li>
+<li><span>1～12月</span><div>東海道400年祭で県内38市町村を巡演<small>静岡県</small></div></li>
+</ul><p class="kei"><b>この年 42か所78回</b>静岡、愛知、東京、香川の40市町村<span>バナナの叩き売り19、ガマの油売り16、南京玉簾3、護符4</span></p>
+</div></section>
+<section id="y2002"><h3>2002<small>平成14年 59歳</small></h3><div><ul>
+<li><span>1月</span><div>浜名湖競艇「ニューイヤーカップ」<small>静岡県新居町</small><div class="shots"><a class="shot" href="img/r/newyear.jpg" data-cap="2002年 ニューイヤーカップの舞台"><img src="img/t/newyear.jpg" width="168" height="168" alt="2002年 ニューイヤーカップの舞台" loading="lazy"></a></div></div></li>
+<li class=big><span>2月</span><div>東海道400年祭終了。優秀賞を受賞<small>静岡県内各地</small><div class="shots"><a class="shot" href="img/r/i20020216.jpg" data-cap="2002年 東海道400年祭 優秀賞の表彰状"><img src="img/t/i20020216.jpg" width="168" height="168" alt="2002年 東海道400年祭 優秀賞の表彰状" loading="lazy"></a></div></div></li>
+<li class=big><span>8月</span><div>ガマの油売り口上全国大会 優秀賞<small>茨城県つくば市</small><div class="shots"><a class="shot" href="img/r/200208.jpg" data-cap="2002年 優秀賞の賞状"><img src="img/t/200208.jpg" width="168" height="168" alt="2002年 優秀賞の賞状" loading="lazy"></a><a class="shot" href="img/r/i20020804.jpg" data-cap="2002年 優秀賞のトロフィー"><img src="img/t/i20020804.jpg" width="168" height="168" alt="2002年 優秀賞のトロフィー" loading="lazy"></a><a class="shot" href="img/r/200208-1.jpg" data-cap="2002年 トロフィーの銘板"><img src="img/t/200208-1.jpg" width="168" height="168" alt="2002年 トロフィーの銘板" loading="lazy"></a></div></div></li>
+<li><span>11月</span><div>春野産業まつり<small>静岡県春野町</small></div></li>
+</ul><p class="kei"><b>この年 27か所44回</b>静岡、茨城、香川の15市町村<span>バナナ19、ガマの油16、玉すだれ3、護符4</span></p>
+</div></section>
+<section id="y2003"><h3>2003<small>平成15年 60歳</small></h3><div><ul>
+<li><span>6月</span><div>見附宿大名祭り<small>静岡県磐田市</small><div class="shots"><a class="shot" href="img/r/i20030601.jpg" data-cap="2003年 チラシ"><img src="img/t/i20030601.jpg" width="168" height="168" alt="2003年 チラシ" loading="lazy"></a></div></div></li>
+<li><span>9月</span><div>飯津佐和神社例大祭<small>静岡県相良町</small></div></li>
+<li><span>11月</span><div>六所神社祭典<small>静岡県天竜市</small></div></li>
+</ul><p class="kei"><b>この年 18か所39回</b>静岡、東京、香川の15市町村<span>バナナ18、ガマの油14、玉すだれ1、六魔6</span></p>
+</div></section>
+<section id="y2004"><h3>2004<small>平成16年 61歳</small></h3><div><ul>
+<li><span>3月</span><div>富士錦酒造 蔵開き（初参加）<small>静岡県芝川町</small></div></li>
+<li><span>4月</span><div>浜名湖国際花博覧会 4回出演<small>静岡県浜松市</small><div class="shots"><a class="shot" href="img/r/i20040414.jpg" data-cap="2004年 花博の感謝状"><img src="img/t/i20040414.jpg" width="168" height="168" alt="2004年 花博の感謝状" loading="lazy"></a></div></div></li>
+<li><span>9月</span><div>熱海パフォーマンスフェスティバル<small>静岡県熱海市</small></div></li>
+<li class=big><span>10月</span><div>バナナの叩き売り全国大会<small>福岡県門司区</small><div class="shots"><a class="shot" href="img/r/200410.jpg" data-cap="2004年 新聞記事"><img src="img/t/200410.jpg" width="168" height="168" alt="2004年 新聞記事" loading="lazy"></a></div></div></li>
+<li><span>10月</span><div>田原産業まつり<small>愛知県田原町</small></div></li>
+<li><span>12月</span><div>ホテル呉竹荘 忘新年会イベント専属となる<small>静岡県浜松市</small></div></li>
+</ul><p class="kei"><b>この年 60か所98回</b>静岡、愛知、東京、福島、香川、福岡の42市町村<span>バナナ37、ガマ27、六魔26、玉すだれ5、護符3</span></p>
+</div></section>
+<section id="y2005"><h3>2005<small>平成17年 62歳</small></h3><div><ul>
+<li><span>4月</span><div>（株）中山鉄工所<small>佐賀県武雄市</small></div></li>
+<li><span>5月</span><div>尾道港まつり<small>広島県尾道市</small></div></li>
+<li><span>6月</span><div>朝市<small>石川県輪島市</small></div></li>
+<li class=big><span>8月</span><div>静岡県（旧）74市町村 大道芸行脚完了<small>静岡県榛原町</small><div class="shots"><a class="shot" href="img/r/200508.jpg" data-cap="2005年 新聞記事"><img src="img/t/200508.jpg" width="168" height="168" alt="2005年 新聞記事" loading="lazy"></a></div></div></li>
+<li><span>9月</span><div>座布団片手に大道芸<small>三重県菰野町</small></div></li>
+</ul><p class="kei"><b>この年 47か所113回</b>静岡、三重、石川、広島、鳥取、香川、佐賀の37市町村<span>バナナ47、ガマ24、六魔21、玉すだれ8、護符1、売り声12</span></p>
+</div></section>
+<section id="y2006"><h3>2006<small>平成18年 63歳</small></h3><div><ul>
+<li><span>1月</span><div>浜名湖競艇「ニューイヤーカップ」（5年目）<small>静岡県新居町</small></div></li>
+<li><span>3月</span><div>宝福寺「お吉祭り」<small>静岡県下田市</small></div></li>
+<li><span>3月</span><div>笑って笑って大道芸<small>三重県四日市市</small><div class="shots"><a class="shot" href="img/r/d43.jpg" data-cap="2006年 新聞記事"><img src="img/t/d43.jpg" width="168" height="168" alt="2006年 新聞記事" loading="lazy"></a></div></div></li>
+<li class=big><span>7月</span><div>ゴルナーグラード山頂 3135m<small>スイス</small><div class="shots"><a class="shot" href="img/r/i20060711.jpg" data-cap="2006年 スイスの山頂で玉簾"><img src="img/t/i20060711.jpg" width="168" height="168" alt="2006年 スイスの山頂で玉簾" loading="lazy"></a></div></div></li>
+<li><span>8月</span><div>御殿場陸上競技場<small>静岡県御殿場市</small></div></li>
+<li><span>12月</span><div>グランドコート金山「クリスマスディナーショー」<small>愛知県名古屋市</small></div></li>
+</ul><p class="kei"><b>この年 40か所108回</b>静岡、愛知、三重、東京、香川、スイスの26市町村<span>バナナ44、ガマ18、六魔8、玉すだれ16、売り声12、他5</span></p>
+</div></section>
+<section id="y2007"><h3>2007<small>平成19年 64歳</small></h3><div><ul>
+<li><span>1月</span><div>東急リゾートホテル ショータイム（5回目）<small>静岡県三ヶ日町</small></div></li>
+<li><span>3月</span><div>善光寺 すや亀「味噌祭り」<small>長野県長野市</small></div></li>
+<li><span>4月</span><div>浜北なゆた祭り（2年目）<small>静岡県浜北市</small></div></li>
+<li><span>5月</span><div>プラザホテル勝川<small>愛知県春日井市</small></div></li>
+<li><span>6月</span><div>台北駅前 新光三越（遠州喜楽座研修旅行）<small>台湾 台北市</small><div class="shots"><a class="shot" href="img/r/i20070612.jpg" data-cap="2007年 台北駅前での大道芸"><img src="img/t/i20070612.jpg" width="168" height="168" alt="2007年 台北駅前での大道芸" loading="lazy"></a></div></div></li>
+<li><span>10月</span><div>高知競馬場「畜産祭り」<small>高知県高知市</small></div></li>
+</ul><p class="kei"><b>この年 46か所103回</b>静岡、愛知、長野、東京、香川、高知、台湾の22市町村<span>バナナ44、ガマ18、六魔8、売り声12、玉すだれ16、他5</span></p>
+</div></section>
+<section id="y2008"><h3>2008<small>平成20年 65歳</small></h3><div><ul>
+<li><span>4月</span><div>遠藤酒造 第2回「花も団子も蔵開き」（初参加）<small>長野県須坂市</small><div class="shots"><a class="shot" href="img/r/i20080410.jpg" data-cap="2008年 蔵開きののぼり"><img src="img/t/i20080410.jpg" width="168" height="168" alt="2008年 蔵開きののぼり" loading="lazy"></a></div></div></li>
+<li><span>8月</span><div>ホテル竹島「ビヤガーデンショー」<small>愛知県蒲郡市</small></div></li>
+<li><span>9月</span><div>韓国旅行で玉すだれ<small>韓国 梨泰院</small></div></li>
+<li><span>10月</span><div>大須サンデー大道芸<small>愛知県名古屋市</small></div></li>
+</ul><p class="kei"><b>この年 35か所93回</b>静岡、愛知、三重、長野、東京、香川、韓国の27市町村<span>バナナ46、ガマ16、玉すだれ13、売り声10、六魔4、ここだけの話2</span></p>
+</div></section>
+<section id="y2009"><h3>2009<small>平成21年 66歳</small></h3><div><ul>
+<li><span>5月</span><div>掛川戦国城下まつり（8年目）<small>静岡県掛川市</small></div></li>
+<li><span>11月</span><div>三島宿場まつり（5年目）<small>静岡県三島市</small></div></li>
+<li><span>1～12月</span><div>ホテル呉竹荘 忘新年会ショータイム（5年目）<small>静岡県浜松市</small></div></li>
+</ul><p class="kei"><b>この年 24か所63回</b>静岡、三重、長野の18市町村<span>バナナ33、ガマ8、六魔11、玉すだれ8、売り声1、ここだけの話2</span></p>
+</div></section>
+<section id="y2010"><h3>2010<small>平成22年 67歳</small></h3><div><ul>
+<li><span>1月</span><div>浜名湖競艇「ニューイヤーカップ」（10年間続く、35回）<small>静岡県湖西市</small></div></li>
+<li><span>3月</span><div>宝福寺「お吉祭り」（5年目）<small>静岡県下田市</small></div></li>
+<li><span>4月</span><div>引佐「奥山桜まつり」（4年目）<small>静岡県浜松市</small></div></li>
+<li><span>10月</span><div>成増天神祭り<small>東京都板橋区</small></div></li>
+</ul><p class="kei"><b>この年 23か所64回</b>静岡、東京、三重、長野の14市町村<span>バナナ34、ガマ14、六魔8、玉すだれ5、売り声1、獅子舞い1、ここだけの話1</span></p>
+</div></section>
+<section id="y2011"><h3>2011<small>平成23年 68歳</small></h3><div><ul>
+<li><span>3月</span><div>富士錦酒造 蔵開き（6年目）<small>静岡県富士宮市</small></div></li>
+<li><span>4月</span><div>菰野町さくら祭り<small>三重県菰野町</small></div></li>
+<li><span>10月</span><div>遊行寺<small>神奈川県藤沢市</small><div class="shots"><a class="shot" href="img/r/d06.jpg" data-cap="2011年 証明書"><img src="img/t/d06.jpg" width="168" height="168" alt="2011年 証明書" loading="lazy"></a></div></div></li>
+<li><span>11月</span><div>寅さん記念館<small>東京都葛飾区</small><div class="shots"><a class="shot" href="img/r/i20111119.jpg" data-cap="2011年 寅さん記念館の証明書"><img src="img/t/i20111119.jpg" width="168" height="168" alt="2011年 寅さん記念館の証明書" loading="lazy"></a></div></div></li>
+<li><span>11月</span><div><a href="https://www.edo-tokyo-museum.or.jp/">江戸東京博物館</a><small>東京都墨田区</small></div></li>
+</ul><p class="kei"><b>この年 17か所51回</b>静岡、東京、神奈川、愛知、三重、長野の13市町村<span>バナナ24、ガマ9、玉すだれ9、六魔9</span></p>
+</div></section>
+<section id="y2012"><h3>2012<small>平成24年 69歳</small></h3><div><ul>
+<li><span>1月</span><div>高尾山ケーブルカー駅前<small>東京都八王子市</small></div></li>
+<li><span>3月</span><div>SBSラジオ<small>静岡県静岡市</small></div></li>
+<li><span>8月</span><div>掛田新町「納涼祭」<small>福島県伊達市</small></div></li>
+<li><span>8月</span><div>箱根関所<small>神奈川県箱根町</small><div class="shots"><a class="shot" href="img/r/d10.jpg" data-cap="2012年 箱根関所のパンフレット"><img src="img/t/d10.jpg" width="168" height="168" alt="2012年 箱根関所のパンフレット" loading="lazy"></a></div></div></li>
+<li><span>11月</span><div>東海道宿駅会議シンポジウム<small>大阪府枚方市</small></div></li>
+</ul><p class="kei"><b>この年 28か所77回</b>静岡、愛知、東京、神奈川、福島、長野、大阪の24市町村<span>バナナ40、ガマ15、六魔8、玉すだれ8、売り声3、獅子舞い3</span></p>
+</div></section>
+<section id="y2013"><h3>2013<small>平成25年 70歳</small></h3><div><ul>
+<li><span>1月</span><div>クラシックホテル「ニューイヤーバイキング」<small>愛知県蒲郡市</small></div></li>
+<li><span>4月</span><div>大道芸研究会 講師<small>東京都大田区</small></div></li>
+<li><span>4月</span><div>天竜区 山王神社例大祭<small>静岡県浜松市</small></div></li>
+<li><span>10月</span><div>土山宿「宿場まつり」<small>滋賀県土山町</small><div class="shots"><a class="shot" href="img/r/d49.jpg" data-cap="2013年 土山宿場まつりの舞台"><img src="img/t/d49.jpg" width="168" height="168" alt="2013年 土山宿場まつりの舞台" loading="lazy"></a></div></div></li>
+</ul><p class="kei"><b>この年 17か所55回</b>静岡、愛知、東京、神奈川、長野、滋賀の15市町村<span>バナナ35、ガマ7、六魔2、玉すだれ4、売り声2、獅子舞い5</span></p>
+</div></section>
+<section id="y2014"><h3>2014<small>平成26年 71歳</small></h3><div><ul>
+<li><span>5月</span><div>富士錦酒造 蔵開き（10年目）<small>静岡県富士宮市</small></div></li>
+<li><span>8月</span><div>大蒲田まつり<small>東京都大田区</small><div class="shots"><a class="shot" href="img/r/i20140803.jpg" data-cap="2014年 大蒲田まつりのバナナの叩き売り"><img src="img/t/i20140803.jpg" width="168" height="168" alt="2014年 大蒲田まつりのバナナの叩き売り" loading="lazy"></a></div></div></li>
+<li><span>9月</span><div>品川宿場まつり<small>東京都品川区</small><div class="shots"><a class="shot" href="img/r/d01.jpg" data-cap="2014年 ポスター"><img src="img/t/d01.jpg" width="168" height="168" alt="2014年 ポスター" loading="lazy"></a></div></div></li>
+<li><span>1～12月</span><div>ホテル呉竹荘 忘新年会（10年目）<small>静岡県浜松市</small></div></li>
+</ul><p class="kei"><b>この年 19か所43回</b>静岡、東京、神奈川、長野、滋賀の14市町村<span>バナナ21、ガマ11、六魔6、玉簾2、売り声2、獅子舞い1</span></p>
+</div></section>
+<section id="y2015"><h3>2015<small>平成27年 72歳</small></h3><div><ul>
+<li><span>1月</span><div>一行寺「閻魔祭り」<small>神奈川県川崎市</small><div class="shots"><a class="shot" href="img/r/d02.jpg" data-cap="2015年 ポスター"><img src="img/t/d02.jpg" width="168" height="168" alt="2015年 ポスター" loading="lazy"></a></div></div></li>
+<li><span>4月</span><div>遠藤酒造「花も団子も蔵開き」（8年目）<small>長野県須坂市</small></div></li>
+<li><span>5月</span><div>土佐一条公家行列「藤まつり」<small>高知県四万十市</small></div></li>
+<li><span>9月</span><div>家康公没後400年「駿府城下祭り」<small>静岡県静岡市</small></div></li>
+<li class=big><span>11月</span><div>帝釈天境内で六魔を行う（寅さんサミット）<small>東京都葛飾区</small><div class="shots"><a class="shot" href="img/r/201511.jpg" data-cap="2015年 寅さんサミットのチラシ"><img src="img/t/201511.jpg" width="168" height="168" alt="2015年 寅さんサミットのチラシ" loading="lazy"></a></div></div></li>
+</ul><p class="kei"><b>この年 20か所65回</b>静岡、東京、神奈川、長野、高知の12市町村<span>バナナ26、ガマ15、六魔15、護符3、玉簾1、売り声5、婆さん売り1</span></p>
+</div></section>
+<section id="y2016"><h3>2016<small>平成28年 73歳</small></h3><div><ul>
+<li><span>1月</span><div>大田区文化の森<small>東京都大田区</small></div></li>
+<li><span>4月</span><div>「花も団子も蔵開き」（9年目）<small>長野県須坂市</small></div></li>
+<li><span>4月</span><div>大草尋常笑楽校<small>愛知県幸田町</small></div></li>
+<li><span>4月</span><div>静岡祭り<small>静岡県静岡市</small></div></li>
+<li><span>8月</span><div>ふわっと温泉苫前<small>北海道苫前町</small></div></li>
+<li><span>10月</span><div>並木祭り<small>埼玉県所沢市</small></div></li>
+</ul><p class="kei"><b>この年 22か所66回</b>静岡、愛知、東京、神奈川、長野、埼玉、北海道の18市町村<span>バナナ39、ガマ8、六魔10、売り声3、護符2、玉簾2、笑い講2</span></p>
+</div></section>
+<section id="y2017"><h3>2017<small>平成29年 74歳</small></h3><div><ul>
+<li><span>1月</span><div>一行寺「閻魔祭り」<small>神奈川県川崎市</small></div></li>
+<li><span>2月</span><div>沼津ラクーン「昭和レトロ祭り」<small>静岡県沼津市</small></div></li>
+<li><span>5月</span><div>藤枝郷土資料館「昭和レトロ祭り」<small>静岡県藤枝市</small></div></li>
+<li><span>5月</span><div>三井寺「千団子まつり」<small>滋賀県大津市</small></div></li>
+<li><span>7月</span><div>第6回「ニッポン全国街頭紙芝居大会」<small>静岡県沼津市</small></div></li>
+<li><span>8月</span><div>小田原城「忍者風魔祭り」<small>神奈川県小田原市</small><div class="shots"><a class="shot" href="img/r/201708.jpg" data-cap="2017年 風魔まつりのポスター"><img src="img/t/201708.jpg" width="168" height="168" alt="2017年 風魔まつりのポスター" loading="lazy"></a></div></div></li>
+<li class=big><span>11月</span><div>「滋賀県芸術文化祭奨励賞」受賞<small>滋賀県</small><div class="shots"><a class="shot" href="img/r/201711.jpg" data-cap="2017年 奨励賞の賞状"><img src="img/t/201711.jpg" width="168" height="168" alt="2017年 奨励賞の賞状" loading="lazy"></a></div></div></li>
+</ul><p class="kei"><b>この年 23か所68回</b>静岡、東京、神奈川、長野、滋賀の16市町村<span>バナナ47、ガマ7、六魔5、玉簾3、売り声6</span></p>
+</div></section>
+<section id="y2018"><h3>2018<small>平成30年 75歳</small></h3><div><ul>
+<li><span>3月</span><div>野木「楽市えんにち」<small>栃木県野木町</small></div></li>
+<li><span>7月</span><div>浜松市ヒューマンセミナー「和洋大道芸教室」<small>静岡県浜松市</small><div class="shots"><a class="shot" href="img/r/201807.jpg" data-cap="2018年 教室の案内"><img src="img/t/201807.jpg" width="168" height="168" alt="2018年 教室の案内" loading="lazy"></a></div></div></li>
+<li><span>8月</span><div>大蒲田祭り（5年目）<small>東京都大田区</small></div></li>
+<li><span>8月</span><div>三条大橋 鴨川公園<small>京都府</small></div></li>
+<li class=big><span>10月</span><div>東京都公認「ヘブンアーティスト」合格<small>東京都新宿区</small><div class="shots"><a class="shot" href="img/r/201810.jpg" data-cap="2018年 ヘブンアーティスト合格の盾"><img src="img/t/201810.jpg" width="168" height="168" alt="2018年 ヘブンアーティスト合格の盾" loading="lazy"></a><a class="shot" href="img/r/201810-1.jpg" data-cap="2018年 ライセンスカード"><img src="img/t/201810-1.jpg" width="168" height="168" alt="2018年 ライセンスカード" loading="lazy"></a></div></div></li>
+<li><span>10月</span><div>ホテル呉竹荘 忘新年会終了（14年間続く。175回出演）<small>静岡県浜松市</small></div></li>
+</ul><p class="kei"><b>この年 28か所62回</b>静岡、愛知、神奈川、長野、栃木、三重、滋賀、京都、香川の25市町村<span>バナナ45、ガマ7、六魔3、玉簾1、売り声1、他1</span></p>
+</div></section>
+<section id="y2019"><h3>2019<small>平成31・令和元年 76歳</small></h3><div><ul>
+<li><span>4月</span><div>敬念寺落語会<small>岐阜県岐阜市</small></div></li>
+<li><span>5月</span><div>時之栖<small>静岡県御殿場市</small></div></li>
+<li><span>7月</span><div>ニッポン全国街頭紙芝居大会<small>静岡県沼津市</small></div></li>
+<li><span>10月</span><div>「秋も須坂で蔵開き」（秋バージョン初参加）<small>長野県須坂市</small><div class="shots"><a class="shot" href="img/r/201910.jpg" data-cap="2019年 蔵開きののぼり"><img src="img/t/201910.jpg" width="168" height="168" alt="2019年 蔵開きののぼり" loading="lazy"></a></div></div></li>
+<li class=big><span>11月</span><div>平塚商業まつり。東海道五十三次 宿場大道芸完了<small>神奈川県平塚市</small><div class="shots"><a class="shot" href="img/r/201911.jpg" data-cap="2019年 新聞記事"><img src="img/t/201911.jpg" width="168" height="168" alt="2019年 新聞記事" loading="lazy"></a><a class="shot" href="img/r/201911-1.jpg" data-cap="2019年 全宿完了の記念写真"><img src="img/t/201911-1.jpg" width="168" height="168" alt="2019年 全宿完了の記念写真" loading="lazy"></a><a class="shot" href="img/r/201911-2.jpg" data-cap="2019年 お祝いの品"><img src="img/t/201911-2.jpg" width="168" height="168" alt="2019年 お祝いの品" loading="lazy"></a></div></div></li>
+</ul><p class="kei"><b>この年 23か所75回</b>静岡、愛知、岐阜、東京、長野、神奈川の15市町村<span>バナナ56、ガマ9、六魔3、紙芝居7</span></p>
+</div></section>
+<section id="y2020"><h3>2020<small>令和2年 77歳</small></h3><div><ul>
+<li><span>1年間</span><div>コロナウイルスまん延。全国各地でイベント中止の1年</div></li>
+</ul><p class="kei"><b>この年 9回</b>静岡県浜松市のみ<span>バナナ3、玉簾1、六魔1、紙芝居2、他2</span></p>
+</div></section>
+<section id="y2021"><h3>2021<small>令和3年 78歳</small></h3><div><ul>
+<li><span>2月</span><div>静岡県ステイホーム紙芝居「GO TO 地球、コロナをさがして」<small>静岡県沼津市</small><div class="shots"><a class="shot" href="img/r/202102.jpg" data-cap="2021年 紙芝居プロジェクトのチラシ"><img src="img/t/202102.jpg" width="168" height="168" alt="2021年 紙芝居プロジェクトのチラシ" loading="lazy"></a><a class="shot" href="img/r/202102-1.jpg" data-cap="2021年 出演者の紹介"><img src="img/t/202102-1.jpg" width="168" height="168" alt="2021年 出演者の紹介" loading="lazy"></a></div></div></li>
+<li><span>1～11月</span><div>町おこし事業「あたごさん」の手伝い<small>静岡県浜松市</small><div class="shots"><a class="shot" href="img/r/202101.jpg" data-cap="2021年 新聞記事"><img src="img/t/202101.jpg" width="168" height="168" alt="2021年 新聞記事" loading="lazy"></a></div></div></li>
+<li><span>11月</span><div>大蒲田まつり（8月から11月に）<small>東京都大田区</small></div></li>
+</ul><p class="kei"><b>この年 6か所28回</b>静岡、東京の3市町村<span>バナナ7、ガマ3、六魔1、売り声1、護符1、紙芝居11、透視術4</span></p>
+</div></section>
+<section id="y2022"><h3>2022<small>令和4年 79歳</small></h3><div><ul>
+<li><span>2月</span><div>上野公園、大森 大道芸研究会「遠州に伝わる厄落とし」<small>東京都台東区、大田区</small><div class="shots"><a class="shot" href="img/r/202202.jpg" data-cap="2022年 厄落としの装束"><img src="img/t/202202.jpg" width="168" height="168" alt="2022年 厄落としの装束" loading="lazy"></a></div></div></li>
+<li><span>4月</span><div>男はつらいよ「山田洋次監督」<small>静岡県浜松市</small><div class="shots"><a class="shot" href="img/r/202204.jpg" data-cap="2022年 新聞記事"><img src="img/t/202204.jpg" width="168" height="168" alt="2022年 新聞記事" loading="lazy"></a></div></div></li>
+<li><span>5月</span><div>黒船祭（5年目）<small>静岡県下田市</small><div class="shots"><a class="shot" href="img/r/202206.jpg" data-cap="2022年 黒船祭の開国縁日処"><img src="img/t/202206.jpg" width="168" height="168" alt="2022年 黒船祭の開国縁日処" loading="lazy"></a></div></div></li>
+</ul><p class="kei"><b>この年 10か所27回</b>静岡、東京、長野、岐阜の8市町村<span>バナナ17、ガマ3、紙芝居3、透視術2、厄落とし2</span></p>
+</div></section>
+<section id="y2023"><h3>2023<small>令和5年 80歳</small></h3><div><ul>
+<li><span>1月</span><div>蒲田駅グランデュオ<small>東京都大田区</small></div></li>
+<li><span>2月</span><div>澪つくし大学「懐かしのメロディー」<small>静岡県浜松市</small></div></li>
+<li><span>4月</span><div>遠藤酒造「花も団子も蔵開き」（13年目）<small>長野県須坂市</small><div class="shots"><a class="shot" href="img/r/202304.jpg" data-cap="2023年 蔵開きにて"><img src="img/t/202304.jpg" width="168" height="168" alt="2023年 蔵開きにて" loading="lazy"></a><a class="shot" href="img/r/202304-1.jpg" data-cap="2023年 蔵開きの人だかり"><img src="img/t/202304-1.jpg" width="168" height="168" alt="2023年 蔵開きの人だかり" loading="lazy"></a><a class="shot" href="img/r/202304-2.jpg" data-cap="2023年 蔵開きのポスター"><img src="img/t/202304-2.jpg" width="168" height="168" alt="2023年 蔵開きのポスター" loading="lazy"></a></div></div></li>
+<li><span>5月</span><div>沼津港BAR<small>静岡県沼津市</small><div class="shots"><a class="shot" href="img/r/202305.jpg" data-cap="2023年 ポスター"><img src="img/t/202305.jpg" width="168" height="168" alt="2023年 ポスター" loading="lazy"></a></div></div></li>
+<li><span>6月</span><div>上野公園「台湾フェスティバル」<small>東京都台東区</small><div class="shots"><a class="shot" href="img/r/202306-1.jpg" data-cap="2023年 台湾フェスティバルのバナナの叩き売り"><img src="img/t/202306-1.jpg" width="168" height="168" alt="2023年 台湾フェスティバルのバナナの叩き売り" loading="lazy"></a></div></div></li>
+</ul><p class="kei"><b>この年 16か所58回</b>静岡、東京、長野の11市町村<span>バナナ49、ガマ2、六魔5、透視術2</span></p>
+</div></section>
+<section id="y2024"><h3>2024<small>令和6年 81歳</small></h3><div><ul>
+<li><span>3月</span><div>富士錦酒造 蔵開き（15年目）<small>静岡県富士宮市</small><div class="shots"><a class="shot" href="img/r/202403.jpg" data-cap="2024年 蔵開きのポスター"><img src="img/t/202403.jpg" width="168" height="168" alt="2024年 蔵開きのポスター" loading="lazy"></a></div></div></li>
+<li><span>4月</span><div>鶴岡城さくら祭り<small>山形県鶴岡市</small><div class="shots"><a class="shot" href="img/r/202404.jpg" data-cap="2024年 大道芸と紙しばいのチラシ"><img src="img/t/202404.jpg" width="168" height="168" alt="2024年 大道芸と紙しばいのチラシ" loading="lazy"></a></div></div></li>
+<li class=big><span>5月</span><div>浜松駅ソラモ「遠州喜楽座解散公演」<small>静岡県浜松市</small><div class="shots"><a class="shot" href="img/r/202405.jpg" data-cap="2024年 喜楽座の記念の一升瓶"><img src="img/t/202405.jpg" width="168" height="168" alt="2024年 喜楽座の記念の一升瓶" loading="lazy"></a></div></div></li>
+<li><span>10月</span><div>木更津第三中学校体育館「ふれあい会」<small>千葉県木更津市</small></div></li>
+<li><span>10月</span><div>土浦「小松町合同秋祭り」<small>茨城県土浦市</small></div></li>
+<li><span>12月</span><div>伊勢崎市<small>群馬県</small></div></li>
+</ul><p class="kei"><b>この年 20か所</b>静岡、東京、福島、山形、千葉、茨城、群馬、長野の15市町村<span>バナナ50、ガマ2、六魔2、透視術2、紙芝居1</span></p>
+</div></section>
   </div>
 </div></section>
 
@@ -290,19 +553,27 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
   <a class="mail" href="mailto:kansuke_877@docomo.ne.jp?subject=contact">メールを送る</a>
   <ul class="links">
     <li><b><a href="https://daidouken.sub.jp/">大道芸研究会</a></b>大道商を勉強、伝承しようとしている研究会です。</li>
-    <li><b><a href="http://amuzing.hamazo.tv/">～愛夢人～幸せ宅配便！今日も元気！！</a></b>遠州喜楽座のメンバー、こまめさんのホームページです。</li>
-    <li><b>遠州喜楽座</b>浜松で唯一の大道芸のグループです。</li>
+    <li><b><a href="http://amuzing.hamazo.tv/">～愛夢人～幸せ宅配便！今日も元気！！</a></b>遠州喜楽座のメンバーだった、こまめさんのホームページです。</li>
+    <li><b>遠州喜楽座</b>2000年に浜松で結成した大道芸のグループ。2024年5月に解散しました。</li>
+    <li><b><a href="http://www1.rocketbbs.com/412/kansuke.html">掲示板</a></b>何でもお気軽に書いていってくださいね！</li>
   </ul>
 </div></section>
 </main>
 
-<footer><div class="maku"></div><div class="in"><b>楽し家舘助</b><a href="http://tanoshiyakansuke.web.fc2.com/index.html">前のホームページ</a><a href="#top">上へ戻る</a></div></footer>
+<footer><div class="maku"></div><div class="in"><b>楽し家舘助</b><a href="#top">上へ戻る</a></div></footer>
+
+<dialog class="view" id="view" aria-label="写真"><img alt=""><div><p></p><form method="dialog"><button>閉じる</button></form></div></dialog>
 
 <script>
 {
-  const names='品川 川崎 神奈川 保土ヶ谷 戸塚 藤沢 平塚 大磯 小田原 箱根 三島 沼津 原 吉原 蒲原 由比 興津 江尻 府中 鞠子 岡部 藤枝 島田 金谷 日坂 掛川 袋井 見附 浜松 舞坂 新居 白須賀 二川 吉田 御油 赤坂 藤川 岡崎 池鯉鮒 鳴海 宮 桑名 四日市 石薬師 庄野 亀山 関 坂下 土山 水口 石部 草津 大津'.split(' ');
-  const cls={浜松:'home',平塚:'goal'};
-  document.getElementById('road').innerHTML='<li class="end">日本橋</li>'+names.map(n=>`<li class="${cls[n]||''}">${n}</li>`).join('')+'<li class="end">京都</li>';
+  // 写真を大きく見る
+  const view=document.getElementById('view'),vi=view.querySelector('img'),vc=view.querySelector('p');
+  for(const a of document.querySelectorAll('.shot'))a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||!view.showModal)return;
+    e.preventDefault();vi.src=a.href;vi.alt=vc.textContent=a.dataset.cap;view.showModal();
+  });
+  view.addEventListener('click',e=>{if(e.target===view)view.close()});
+  view.addEventListener('close',()=>vi.removeAttribute('src'));
 
   // 動画は押したときだけ読み込む（ファイルを直接開いたときはYouTubeへ移動）
   if(location.protocol.startsWith('http'))for(const a of document.querySelectorAll('.vid'))a.addEventListener('click',e=>{
