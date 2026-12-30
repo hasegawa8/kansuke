@@ -79,6 +79,7 @@ blockquote{margin:20px 0 0;font-weight:700;font-size:20px;line-height:1.6;text-i
 .toy .txt{position:absolute;right:max(5vw,20px);top:clamp(48px,7vw,96px);width:32%}
 button{font:700 17px/1.2 "Zen Kaku Gothic New",sans-serif;min-height:52px;margin-top:26px;padding:12px 24px;border:0;border-radius:4px;background:var(--ki);color:var(--sumi);cursor:pointer}
 button:hover{background:#fff}
+.bgm{position:fixed;right:16px;bottom:16px;z-index:4;margin:0;min-height:48px;padding:10px 18px;font-size:16px;border:2px solid var(--sumi)}
 #fan{transform-box:view-box;transform-origin:820px 690px;transition:transform .22s cubic-bezier(.3,1.6,.6,1)}
 .hit #fan{transform:rotate(-34deg);transition-duration:.07s}
 #bunch{transform-box:view-box;transform-origin:400px 90px;transition:transform .35s cubic-bezier(.3,1.8,.6,1)}
@@ -147,7 +148,7 @@ figure{margin:0}figure img{width:100%;display:block}figcaption{font-size:15px;ma
 .links li{border-top:2px solid var(--sumi);padding-top:14px;font-size:16px;line-height:1.7}.links b{display:block;font-size:18px}
 footer{background:var(--sumi);color:#fff}
 .maku{height:34px;background:repeating-linear-gradient(90deg,var(--sumi) 0 60px,var(--moegi) 60px 120px,#d9601f 120px 180px)}
-footer .in{padding:32px max(5vw,20px) 44px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;max-width:none;font-size:15px}
+footer .in{padding:32px max(5vw,20px) 92px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;max-width:none;font-size:15px}
 footer b{font-size:20px;margin-right:auto}
 footer a{display:inline-flex;min-height:44px;align-items:center}
 
@@ -562,10 +563,31 @@ footer a{display:inline-flex;min-height:44px;align-items:center}
 
 <footer><div class="maku"></div><div class="in"><b>楽し家舘助</b><a href="#top">上へ戻る</a></div></footer>
 
+<button class="bgm" id="bgm" type="button">♪ 音楽を鳴らす</button>
+
 <dialog class="view" id="view" aria-label="写真"><img alt=""><div><p></p><form method="dialog"><button>閉じる</button></form></div></dialog>
 
 <script>
 {
+  // 開いたときの音楽（獅子舞い）。ブラウザに止められたら、最初に画面を押したときに鳴らす
+  const bgm=new Audio('shishimai.mp3'),bb=document.getElementById('bgm'),acts=['click','touchend','keydown'];
+  bgm.loop=true;
+  const label=()=>bb.textContent=bgm.paused?'♪ 音楽を鳴らす':'音楽を止める';
+  bgm.addEventListener('play',label);bgm.addEventListener('pause',label);
+  const disarm=()=>acts.forEach(t=>document.removeEventListener(t,first,true));
+  const start=()=>bgm.play().then(disarm,()=>{});
+  function first(e){if(!e.target.closest?.('.bgm,.vid,.snd'))start()}
+  const stop=()=>{disarm();bgm.pause()};
+  acts.forEach(t=>document.addEventListener(t,first,true));
+  start();
+  bb.addEventListener('click',()=>bgm.paused?start():stop());
+  document.addEventListener('play',stop,true); // 演し物の音を聴くとき
+  for(const a of document.querySelectorAll('.vid'))a.addEventListener('click',stop);
+  let away=false; // 別の画面を見ている間は止める
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){away=!bgm.paused;bgm.pause()}else if(away){away=false;start()}
+  });
+
   // 写真を大きく見る
   const view=document.getElementById('view'),vi=view.querySelector('img'),vc=view.querySelector('p');
   for(const a of document.querySelectorAll('.shot'))a.addEventListener('click',e=>{
