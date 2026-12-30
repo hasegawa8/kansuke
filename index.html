@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楽し家舘助</title>
+<meta name="description" content="静岡県浜松市の大道芸人、楽し家舘助。バナナの叩き売り、ガマの油売り、物売り声の今昔など、昔ながらの物売り口上。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--shu:#c62b17;--shu-d:#9d1d0e;--ki:#ffc81e;--sumi:#1d1310;--kami:#fff;--moegi:#2f6b3c;
+  --disp:"Dela Gothic One","Hiragino Kaku Gothic StdN","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;color-scheme:light;background:var(--shu);color:var(--sumi);font:500 17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--ki);outline-offset:3px}
+.ki :focus-visible,.white :focus-visible{outline-color:var(--shu)}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h2{font:400 clamp(30px,4.6vw,50px)/1.25 var(--disp);text-wrap:balance;word-break:auto-phrase}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+.lead{max-width:36em;margin-top:18px}
+.ki{background:var(--ki)}.white{background:var(--kami)}
+.sumi{background:var(--sumi);color:#fff}
+
+/* 案内 */
+nav{position:sticky;top:0;z-index:5;background:var(--sumi);color:#fff;display:flex;align-items:center;padding:0 max(5vw,20px);gap:clamp(4px,2vw,20px);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 10px;font-weight:700;font-size:15px;text-decoration:none}
+nav a:hover{color:var(--ki)}
+nav a:first-child{font-size:19px;margin-right:auto;padding-left:0}
+
+
+/* 表看板 */
+.hero{background:var(--shu);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:clamp(560px,calc(100svh - 52px),820px)}
+.hero .ph{position:relative}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.name{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:14px;white-space:nowrap;padding:clamp(28px,5vh,52px) max(5vw,20px) 28px clamp(24px,4vw,64px)}
+h1{font:400 clamp(70px,min(14svh,12vw),128px)/1 var(--disp)}
+.name p{font-weight:700;font-size:clamp(16px,1.6vw,21px);line-height:1.7;letter-spacing:.06em;padding-top:.4em}
+
+/* 口上 */
+#koujou h2 span{display:inline-block}#koujou h2 span:first-child{display:block}
+.koujou{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:44px}
+.koujou h3{font:400 30px/1.2 var(--disp)}
+.koujou h3 small{font:700 16px "Zen Kaku Gothic New",sans-serif;margin-left:12px}
+.koujou div{border-top:6px solid var(--sumi);padding-top:20px}
+.koujou .wa{border-color:var(--shu)}.koujou .wa h3{color:var(--shu)}
+.koujou li{margin-top:10px}
+.koujou .wa p{margin-top:16px;font-weight:700}
+
+/* 演し物 */
+.dashi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,52px) clamp(20px,3vw,40px);margin-top:48px}
+.dashi li{display:grid;grid-template-columns:clamp(64px,7vw,92px) minmax(0,1fr);background:#fff}
+.dashi h3{writing-mode:vertical-rl;margin:0;background:var(--c);color:#fff;font:400 clamp(28px,3vw,38px)/1 var(--disp);display:flex;align-items:center;padding:22px 0;white-space:nowrap}
+.dashi li>div{padding-bottom:22px}
+.dashi li>div>:not(.vid,.pic){margin-left:22px;margin-right:22px}
+.vid,.pic{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--sumi)}
+.vid img,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic img{object-position:50% 22%}.cut{background:#fff}.cut img{object-fit:contain;object-position:50% 100%}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.vid span{position:absolute;left:0;bottom:0;background:var(--sumi);color:#fff;font-weight:700;font-size:15px;padding:9px 16px 9px 34px}
+.vid span::before{content:"";position:absolute;left:15px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:10px solid var(--ki);border-right:0}
+.vid:hover span{background:var(--shu)}
+blockquote{margin:20px 0 0;font-weight:700;font-size:20px;line-height:1.6;text-indent:-.5em}
+.dashi p{margin-top:10px;font-size:16px;line-height:1.75}
+.dashi .who{font-size:15px;color:#5c4a42}
+.snd{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.dashi .wide{grid-column:1/-1}.wide h3{min-height:220px}.wide>div{display:flex;flex-direction:column;justify-content:center}
+.wide blockquote{font-size:clamp(20px,2.4vw,30px);max-width:26em}
+
+/* 叩いて遊ぶ */
+.toy{position:relative;background:var(--shu);color:#fff;overflow:hidden;height:clamp(500px,52vw,660px)}
+.toy svg{position:absolute;bottom:0;left:0;width:60%;height:100%;overflow:visible}
+.toy .in{position:relative;height:100%}
+.toy .txt{position:absolute;right:max(5vw,20px);top:clamp(48px,7vw,96px);width:32%}
+button{font:700 17px/1.2 "Zen Kaku Gothic New",sans-serif;min-height:52px;margin-top:26px;padding:12px 24px;border:0;border-radius:4px;background:var(--ki);color:var(--sumi);cursor:pointer}
+button:hover{background:#fff}
+#fan{transform-box:view-box;transform-origin:820px 690px;transition:transform .22s cubic-bezier(.3,1.6,.6,1)}
+.hit #fan{transform:rotate(-34deg);transition-duration:.07s}
+#bunch{transform-box:view-box;transform-origin:400px 90px;transition:transform .35s cubic-bezier(.3,1.8,.6,1)}
+.hit #bunch{transform:rotate(2.5deg);transition-duration:.07s}
+/* 東海道 */
+.figs{display:flex;flex-wrap:wrap;gap:20px clamp(32px,6vw,88px);margin:36px 0 44px}
+.figs dt{font-size:15px}
+.figs dd{font:400 clamp(38px,5.4vw,64px)/1.15 var(--disp);color:var(--ki)}
+.figs small{font-size:.45em}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.road li{writing-mode:vertical-rl;height:112px;width:100%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;letter-spacing:.12em;line-height:1;background:#3a2a24;border-radius:3px}
+.road .end{background:none;border:2px solid #8d7a71}
+.road .home{background:var(--ki);color:var(--sumi)}
+.road .goal{background:var(--shu)}
+.key{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:22px;font-size:15px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+
+/* 経歴 */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center}
+.facts{margin-top:32px}
+.facts div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid var(--sumi)}
+.facts dt{font-weight:700}
+
+.two img,.wideph img{width:100%;display:block}
+.two>img{aspect-ratio:1;object-fit:cover;object-position:62% 50%}
+.trip{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(56px,7vw,96px);align-items:end}
+figure{margin:0}figure img{width:100%;display:block}figcaption{font-size:15px;margin-top:10px}
+.nen{margin-top:clamp(56px,7vw,96px)}
+.nen>h2{margin-bottom:28px}
+.nen section{display:grid;grid-template-columns:clamp(120px,16vw,200px) minmax(0,1fr);border-top:2px solid var(--sumi);padding:20px 0 24px}
+.nen h3{font:400 clamp(26px,3vw,38px)/1.2 var(--disp)}
+.nen ul{columns:2;column-gap:40px}
+.nen li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:7px 0;break-inside:avoid;font-size:16px;line-height:1.55}
+.nen li span{font-size:15px;color:#5c4a42;padding-top:1px}
+.nen i{font-style:normal;display:inline-block}
+.nen small{display:block;font-size:14px;color:#5c4a42}
+.nen .big div{font-weight:700;color:var(--shu)}.nen .big small{font-weight:500}
+.nen section:first-of-type ul{columns:1}.nen section:first-of-type li{grid-template-columns:13em minmax(0,1fr)}
+
+/* 目安箱 */
+.tel{display:inline-block;font:400 clamp(26px,8vw,84px)/1.2 var(--disp);text-decoration:none;margin-top:22px;white-space:nowrap}
+.tel:hover{color:var(--shu-d)}
+.mail{display:inline-flex;align-items:center;min-height:52px;margin-top:14px;padding:12px 26px;border-radius:4px;background:var(--sumi);color:#fff;font-weight:700;text-decoration:none}
+.mail:hover{background:var(--shu)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px)}
+.links li{border-top:2px solid var(--sumi);padding-top:14px;font-size:16px;line-height:1.7}.links b{display:block;font-size:18px}
+footer{background:var(--sumi);color:#fff}
+.maku{height:34px;background:repeating-linear-gradient(90deg,var(--sumi) 0 60px,var(--moegi) 60px 120px,#d9601f 120px 180px)}
+footer .in{padding:32px max(5vw,20px) 44px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;max-width:none;font-size:15px}
+footer b{font-size:20px;margin-right:auto}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+
+@media(max-width:760px){
+  nav{gap:0}nav a{padding:0 6px;font-size:14px}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .name{writing-mode:horizontal-tb;order:-1;gap:4px;padding:28px 20px 22px}
+  h1{font-size:min(17.4vw,110px)}.name p{padding:0;font-size:17px}
+  .hero .ph{aspect-ratio:1/1.02}.hero .ph img{object-position:48% 50%}
+  .koujou,.dashi,.two,.trip,.links{grid-template-columns:minmax(0,1fr)}
+  .toy{height:auto}.toy .txt{position:static;width:auto;padding:52px 20px 20px}
+  .toy svg{position:static;display:block;width:100%;height:auto;overflow:hidden}
+  .road{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+  .road li{height:100px;font-size:16px}
+  .facts div{grid-template-columns:5.5em minmax(0,1fr)}
+  .nen section{grid-template-columns:minmax(0,1fr);gap:8px}.nen ul{columns:1}
+  .nen section:first-of-type li{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#fan,#bunch{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="案内">
+  <a href="#top">舘助</a><a href="#koujou">口上</a><a href="#dashimono">演し物</a><a href="#tokaido">東海道</a><a href="#keireki">経歴</a><a href="#meyasubako">目安箱</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="ph"><img src="img/banana-hero.jpg" alt="山積みのバナナを前に、張り扇を手に口上を述べる楽し家舘助"></div>
+  <div class="name"><h1>楽し家舘助</h1><p>遠州浜松の大道芸人</p></div>
+</header>
+
+<main>
+<section class="band white" id="koujou"><div class="in">
+  <h2><span>大道芸に理屈は不要。</span><span>演ずる人、見る人、</span><span>双方が楽しむ可し。</span></h2>
+  <p class="lead">「大道芸」とは広辞苑に（第5版まで）「大道で演ずる卑俗な芸」とあり、現在（第6版より）「大道で演ずる音楽、曲芸、奇術などの芸」とある。十把一絡げに表わせないが、大別して二つ。</p>
+  <div class="koujou">
+    <div class="wa"><h3>和物<small>日本伝統</small></h3><ul><li>門付け、手妻等、見世物芸</li><li>大道での生業い口上、主に聞かせる芸</li></ul><p>舘助の芸は、全て和物です。</p></div>
+    <div><h3>洋物<small>パフォーマンス、外国芸</small></h3><ul><li>ジャグリング、アクロバット等</li><li>パフォーマンスによる投げ銭による生業い、主に見せる芸</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band ki" id="dashimono"><div class="in">
+  <h2>演し物</h2>
+  <ul class="dashi">
+<li style="--c:#c62b17"><h3>バナナの叩き売り</h3><div><a class="vid" href="https://www.youtube.com/watch?v=c25mKSEQrao" data-v="c25mKSEQrao" aria-label="バナナの叩き売りの動画を再生"><img src="img/banana-tora.jpg" alt="寅さん風の衣装でバナナを売る舘助" loading="lazy"><span>動画を見る</span></a><blockquote>「このバナナ、表が皮なら裏も皮。笑ったな！笑う門には福～」</blockquote><p>抱腹絶倒、御存知バナナの叩き売り。フーテンの寅さんスタイル。</p><p class="who">大人から子供まで、皆さん喜ぶ演目</p></div></li>
+<li style="--c:#2f6b3c"><h3>ガマの油売り</h3><div><a class="vid" href="https://www.youtube.com/watch?v=mc6KFhSsaUQ" data-v="mc6KFhSsaUQ" aria-label="ガマの油売りの動画を再生"><img src="img/gama.jpg" alt="袴に高下駄、刀を差したガマの油売りの舘助" loading="lazy"><span>動画を見る</span></a><blockquote>「１枚が２枚、２枚が４枚、４枚が～」</blockquote><p>古典大道芸の大締め。2002年、筑波山ガマの油売り全国大会優秀賞。</p><p class="who">一般向け</p></div></li>
+<li style="--c:#1d1310"><h3>大道易学辻口上</h3><div><a class="vid" href="https://www.youtube.com/watch?v=EGCXGzdW_Dc" data-v="EGCXGzdW_Dc" aria-label="大道易学辻口上の動画を再生"><img src="https://i.ytimg.com/vi/EGCXGzdW_Dc/hqdefault.jpg" alt="大道易学「六魔」の動画" loading="lazy"><span>動画を見る</span></a><blockquote>「天に軌道があるが如く、人にはそれぞれ運命がある～」</blockquote><p>人生の悩み、吉凶禍福、開運についての説明。易者の辻占い「六魔」。</p><p class="who">中年女性が好む演目</p></div></li>
+<li style="--c:#23508a"><h3>物売り声の今昔</h3><div><a class="vid" href="https://www.youtube.com/watch?v=w7aYU1zB7cI" data-v="w7aYU1zB7cI" aria-label="物売り声の今昔の動画を再生"><img src="https://i.ytimg.com/vi/w7aYU1zB7cI/hqdefault.jpg" alt="物売り声の動画" loading="lazy"><span>動画を見る</span></a><blockquote>「金魚～金魚～」</blockquote><p>江戸末期から現代まで。お客様の要望により、約70種類の売り声。</p><p class="who">年配者が懐かしむ演目</p></div></li>
+<li style="--c:#9d1d0e"><h3>南京玉簾れ</h3><div><div class="pic"><img src="img/tamasudare.jpg" alt="旅籠の前で玉簾を掲げる舘助" loading="lazy"></div><blockquote>「あ～さて、さて、さては南京玉簾れ～」</blockquote><p>みなさんがお賑やかしに、御手拍子を宜しくお願いします。</p><p class="who">一般向け</p><a class="snd" href="http://tanoshiyakansuke.web.fc2.com/nankintamasudare.mp3">音を聴く</a></div></li>
+<li style="--c:#2f6b3c"><h3>獅子舞い</h3><div><div class="pic cut"><img src="img/shishimai.jpg" alt="唐草模様の衣装で獅子頭を持つ舘助" loading="lazy"></div><p>正月、祝儀の時の縁起物。</p><a class="snd" href="http://tanoshiyakansuke.web.fc2.com/shishimai.mp3">音を聴く</a></div></li>
+<li class=wide style="--c:#c62b17"><h3>婆さん売り</h3><div><blockquote>「この美しい昔のお姉さん、何故美しいのか？実は昔、モデルをやっていた～」</blockquote><p>会場より年配の女性1名様、壇上に。</p></div></li>
+  </ul>
+</div></section>
+
+<section class="toy" id="toy" aria-label="バナナの叩き売りで遊ぶ">
+  <div class="txt"><h2>さあ、いくらにまける？</h2><button id="beat" type="button">叩いて、まける</button></div>
+  <svg viewBox="0 0 900 860" preserveAspectRatio="xMidYMax meet" role="img" aria-label="戸板の上に吊られた大きなバナナの房と張り扇">
+    <defs>
+      <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f2a900"/><stop offset=".55" stop-color="#ffd02e"/><stop offset="1" stop-color="#ffe47a"/></linearGradient>
+      <g id="b">
+        <path d="M-16,0 L18,0 C24,50 128,110 134,250 C139,370 72,462 8,492 L-14,474 C30,420 48,340 36,260 C26,180 -20,90 -16,0Z" fill="url(#g)"/>
+        <path d="M-16,0 L0,0 C4,80 72,150 78,262 C83,366 46,440 -2,484 L-14,474 C30,420 48,340 36,260 C26,180 -20,90 -16,0Z" fill="#d98a00"/>
+        <path d="M-14,474 L8,492 L-6,508 L-26,490Z" fill="#3b2412"/>
+        <path d="M112,210 C120,280 108,350 78,400" fill="none" stroke="#fff3b8" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <circle cx="400" cy="400" r="370" fill="#d94327"/>
+    <!-- 戸板 -->
+    <ellipse cx="410" cy="716" rx="330" ry="30" fill="#6b1207"/>
+    <path d="M-2000,690H3000V770H-2000Z" fill="#b9773a"/>
+    <path d="M-2000,690H3000M-2000,716H3000M-2000,744H3000" stroke="#8d5524" stroke-width="3"/>
+    <ellipse cx="410" cy="716" rx="300" ry="20" fill="#7a441a"/>
+    <path d="M-2000,770H3000V870H-2000Z" fill="#5a3116"/>
+    <path d="M-2000,770H3000V782H-2000Z" fill="#dba05c"/>
+    <!-- 房 -->
+    <path d="M400,-900V90" stroke="#e9d3a8" stroke-width="12"/>
+    <g id="bunch">
+      <use class="out" href="#b" transform="translate(352,150) scale(-1,1) rotate(-46)"/>
+      <use class="out" href="#b" transform="translate(448,150) rotate(-46)"/>
+      <use href="#b" transform="translate(366,160) scale(-1,1) rotate(-22)"/>
+      <use href="#b" transform="translate(434,160) rotate(-22)"/>
+      <use href="#b" transform="translate(384,168) scale(-1,1) rotate(2)"/>
+      <use href="#b" transform="translate(414,168) rotate(2)"/>
+      <path d="M372,60 L430,60 C432,100 470,130 476,176 C440,214 360,214 324,176 C330,130 368,100 372,60Z" fill="#7d8f2a"/>
+      <path d="M372,60 L396,60 C392,110 366,140 366,202 C348,197 334,188 324,176 C330,130 368,100 372,60Z" fill="#56671a"/>
+      <!-- 値札 -->
+      <path d="M400,196V330" stroke="#fff" stroke-width="4"/>
+      <g transform="rotate(-4 400 400)">
+        <rect x="258" y="338" width="300" height="124" fill="#6b1207" opacity=".55"/>
+        <rect x="248" y="326" width="300" height="124" fill="#fff"/>
+        <text id="price" x="398" y="410" text-anchor="middle" font-family="Dela Gothic One,Hiragino Kaku Gothic StdN,sans-serif" font-size="60" fill="#1d1310">二千円</text>
+      </g>
+    </g>
+    <!-- 張り扇 -->
+    <g class="fanpos"><g id="fan">
+      <path d="M806,700 L700,470 L742,474 L758,446 L792,462 L816,436 L842,462 L876,450 L842,700Z" fill="#fff"/>
+      <path d="M806,700 L700,470 L742,474Z M814,700 L758,446 L792,462Z M824,700 L816,436 L842,462Z" fill="#dccfc2"/>
+      <path d="M800,640H852L842,760H812Z" fill="#1d1310"/>
+    </g></g>
+  </svg>
+</section>
+
+<section class="band sumi" id="tokaido"><div class="in">
+  <h2>東海道五十三次、全宿場で公演。</h2>
+  <p class="lead">宿場から宿場へ、大道芸で巡るライフワーク。2019年11月、平塚宿で全宿場を踏破しました。<br><a href="https://www.chunichi.co.jp/article/41555">中日新聞の記事</a></p>
+  <dl class="figs">
+    <div><dt>公演した宿場</dt><dd>53<small> 宿</small></dd></div>
+    <div><dt>かけた歳月</dt><dd><small>足かけ </small>20<small> 年</small></dd></div>
+  </dl>
+  <ol class="road" id="road" aria-label="東海道の宿場"></ol>
+  <p class="key"><span><i style="background:#ffc81e"></i>浜松宿（地元）</span><span><i style="background:#c62b17"></i>平塚宿（最後の公演地）</span></p>
+</div></section>
+
+<section class="band white" id="keireki"><div class="in">
+  <div class="two">
+    <img src="img/profile.jpg" alt="遠州喜楽座の半纏姿でバナナを掲げる舘助" loading="lazy">
+    <div>
+      <h2>楽し家舘助</h2>
+      <p>たのしや かんすけ。少年の頃より大道商人や呼込み口上に興味を持ち、元その道のプロ（家業人）より口上、売り方のイロハを教わる。</p>
+      <dl class="facts">
+        <div><dt>所属</dt><dd>遠州喜楽座（浜松市）代表<br>大道芸研究会（東京）会員<br>NPO法人そら（名古屋市）賛助会員</dd></div>
+        <div><dt>認定</dt><dd>東京都公認ヘブンアーティスト</dd></div>
+        <div><dt>活動地</dt><dd>中部、関東</dd></div>
+        <div><dt>在住</dt><dd>静岡県浜松市</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="trip">
+    <figure><img src="img/swiss.jpg" alt="雪山を背に玉簾を掲げる舘助" loading="lazy"><figcaption>スイス、ゴルナーグラード山頂3135mにて（2006年）</figcaption></figure>
+    <figure><img src="img/hitodakari.jpg" alt="大勢の観客に囲まれた大道芸の舞台" loading="lazy"><figcaption>浜名湖競艇場ニューイヤーカップ（2003年）</figcaption></figure>
+  </div>
+  <div class="nen"><h2>これまでの歩み</h2>
+<section><h3>はじまり</h3><ul><li><span>少年の頃より</span><div>大道商人や呼込み口上に興味を持つ</div></li><li><span>1990年頃<i>（40～50歳代頃）</i></span><div>元その道のプロ(家業人)より口上、売り方のイロハを教わる</div></li><li><span>1997年7月<i>（54歳）</i></span><div>東京大道芸研究会に入会<small>東京都</small></div></li><li><span>1998年11月<i>（55歳）</i></span><div>SBS学苑にて南京玉簾を受講<small>静岡県浜松市</small></div></li></ul></section>
+<section><h3>2000</h3><ul><li class="big"><span>7月20日<i>（57歳）</i></span><div>楽し家舘助を命名 大道芸研究会会長 岩佐泰延(易学士)鑑定</div></li><li><span>10月</span><div>総本山少林寺ダルマ祭<small>香川県多度津町</small></div></li><li><span>11月11日</span><div>2001東海道400年祭プレイベント マスコミ取材多数<small>静岡県静岡駅コンコース</small></div></li><li><span>12月6日</span><div>FMハローラジオ出演<small>静岡県浜松市</small></div></li><li class="big"><span>12月6日</span><div>大道芸「遠州喜楽座」結成 初代代表に就任<small>静岡県浜松市</small></div></li><li><span>この年まで</span><div>計24か所31回、ガマの油売り22回 南京玉簾7回 バナナの叩き売り2回<small>静岡 茨城 香川 広島 15市町村廻る</small></div></li></ul></section>
+<section><h3>2001</h3><ul><li><span>1月<i>（58歳）</i></span><div>きらく市 毎月第4日曜日 12月迄1年間行う<small>静岡県湖西市新居町</small></div></li><li><span>5月</span><div>掛川城下祭り<small>静岡県掛川市</small></div></li><li><span>9月</span><div>藤川宿場まつり<small>愛知県岡崎市藤川町</small></div></li><li><span>10月14日</span><div>グランシップ「全国伝統文化フェスティバル」<small>静岡県静岡市</small></div></li><li class="big"><span>11月3日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20011103.jpg">静岡大道芸SBSカップ準優勝</a><small>静岡市</small></div></li><li><span>11月25日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20011125.jpg">民俗芸能今昔物語り</a><small>静岡県富士市</small></div></li></ul></section>
+<section><h3>2002</h3><ul><li class="big"><span>2月16日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20020216.jpg">東海道400年祭終了。優良賞受賞（賞状）</a><small>静岡県</small></div></li><li><span>5月3日</span><div>戦国掛川城下まつり<small>静岡県掛川市</small></div></li><li class="big"><span>8月4日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20020804.jpg">ガマの油売り全国大会優秀賞</a><small>茨城県 筑波山</small></div></li></ul></section>
+<section><h3>2003</h3><ul><li><span>1月1日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/FH030014.JPG">浜名湖競艇場ニューイヤーカップ</a><small>静岡県新居町</small></div></li><li><span>6月1日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20030601.jpg">見附宿大名まつり</a><small>静岡県磐田市</small></div></li><li><span>10月</span><div>総本山少林寺だるま祭り<small>香川県多度津町</small></div></li><li><span>10月24日</span><div>田原町産業まつり<small>愛知県田原町</small></div></li></ul></section>
+<section><h3>2004</h3><ul><li><span>1月</span><div><a href="http://www.kuretake.jp/">ホテル呉竹荘専属イベント始る</a><small>浜松市</small></div></li><li><span>4月14日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20040414.JPG">浜名湖国際園芸花博覧会</a><small>静岡県浜松市</small></div></li><li><span>9月19日</span><div>パフォーマンスフェスティバル<small>静岡県熱海市</small></div></li><li class="big"><span>10月10日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20041010.jpg">バナナの叩き売り全国大会</a><small>福岡県門司区</small></div></li></ul></section>
+<section><h3>2005</h3><ul><li><span>5月1日</span><div>尾道港まつり<small>広島県尾道市</small></div></li><li><span>6月11日</span><div>輪島朝市<small>石川県輪島市</small></div></li><li class="big"><span>8月6日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20050806.jpg">旧静岡県74市町村公演終了</a><small>静岡県榛原町</small></div></li><li><span>9月19日</span><div>座布団片手に大道芸<small>三重県菰野町</small></div></li></ul></section>
+<section><h3>2006</h3><ul><li><span>3月30日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20060330.jpg">笑って笑って大道芸</a><small>三重県四日市</small></div></li><li class="big"><span>7月11日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20060711.JPG">ゴルナーグラード山頂3135mにて</a><small>スイス</small></div></li><li><span>8月6日</span><div>御殿場陸上競技場<small>静岡県御殿場市</small></div></li></ul></section>
+<section><h3>2007</h3><ul><li><span>3月27日</span><div>唐人お吉まつり<small>静岡県下田市</small></div></li><li><span>3月30日</span><div>みそまつり<small>長野市 すや亀</small></div></li><li><span>6月12日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20070612.JPG">台北駅前 遠州喜楽座研修旅行</a><small>台湾</small></div></li><li><span>10月7日</span><div>高知競馬場まつり<small>高知県高知市</small></div></li></ul></section>
+<section><h3>2008</h3><ul><li><span>4月10日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20080410.jpg">花も団子も蔵開き</a><small>長野県須坂市</small></div></li><li><span>9月21日</span><div>朗らか天狗<small>三重県湯の山</small></div></li><li><span>10月19日</span><div>大須サンデー大道芸<small>名古屋市</small></div></li></ul></section>
+<section><h3>2009</h3><ul><li><span>8月</span><div>菊川夜市<small>静岡県菊川市</small></div></li><li><span>10月</span><div>モザイカルチャー花博<small>静岡県浜松市</small></div></li></ul></section>
+<section><h3>2010</h3><ul><li><span>4月3日</span><div>鵜の森公園桜祭り<small>三重県四日市</small></div></li><li><span>4月11日</span><div>小田原城公園<small>神奈川県小田原市</small></div></li><li><span>10月24日</span><div>菅原神社祭り<small>東京都板橋区</small></div></li></ul></section>
+<section><h3>2011</h3><ul><li><span>10月23日</span><div>遊行寺福祉まつり<small>神奈川県藤沢市</small></div></li><li><span>11月19日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20111119.JPG">寅さん記念館</a><small>東京都葛飾区柴又</small></div></li><li><span>11月27日</span><div><a href="http://www.edo-tokyo-museum.or.jp/">江戸東京博物館</a><small>東京都墨田区</small></div></li></ul></section>
+<section><h3>2012</h3><ul><li><span>1月</span><div>高尾山口ケーブルカー駅前<small>東京 八王子</small></div></li><li><span>3月2日</span><div>SBSラジオ生出演<small>静岡県</small></div></li><li><span>8月15日</span><div>霊山新町納涼祭<small>福島県伊達市</small></div></li><li><span>8月20日</span><div>箱根関所<small>神奈川県箱根町</small></div></li><li><span>11月10日</span><div>枚方メッセ<small>大阪 枚方市</small></div></li></ul></section>
+<section><h3>2013</h3><ul><li><span>8月12日</span><div>大道芸研究会講師<small>東京都大森</small></div></li><li><span>8月26日</span><div>大鋸自治会<small>神奈川県藤沢市</small></div></li><li><span>10月6日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20131006.JPG">土山宿場祭り</a><small>滋賀県甲賀市</small></div></li></ul></section>
+<section><h3>2014</h3><ul><li><span>8月3日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20140803.JPG">大蒲田祭り</a><small>東京都蒲田</small></div></li><li><span>9月28日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20140928.jpg">品川宿場まつり</a><small>東京都品川</small></div></li><li><span>10月13日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20141013.jpg">保土ヶ谷宿場祭り</a><small>横浜市保土ヶ谷</small></div></li><li><span>10月18日</span><div>石部宿場まつり<small>滋賀県草津市</small></div></li></ul></section>
+<section><h3>2015</h3><ul><li><span>1月11日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20150111.jpeg">一行寺お閻魔様縁日</a><small>神奈川県川崎市</small></div></li><li><span>4月26日</span><div><a href="http://tanoshiyakansuke.web.fc2.com/jpeg/information_20150426.JPG">家康楽市</a><small>静岡県浜松市</small></div></li><li><span>5月3日</span><div>一条公家行列 藤祭り<small>高知県四万十市</small></div></li></ul></section>
+<section><h3>2016</h3><ul><li><span>1月10日</span><div>バナナ<small>東京都大田文化の森</small></div></li><li><span>5月29日</span><div>大草尋常笑楽校<small>愛知県幸田町</small></div></li></ul></section>
+<section><h3>2019</h3><ul><li class="big"><span>11月</span><div>東海道五十三次、全宿場公演を達成<small>平塚宿</small></div></li></ul></section>
+  </div>
+</div></section>
+
+<section class="band ki" id="meyasubako"><div class="in">
+  <h2>目安箱</h2>
+  <p class="lead">「定年後の生き甲斐に大道芸をやりたい」、その他連絡、問合せ、コメントはこちらまで。</p>
+  <a class="tel" href="tel:09048531693">090-4853-1693</a><br>
+  <a class="mail" href="mailto:kansuke_877@docomo.ne.jp?subject=contact">メールを送る</a>
+  <ul class="links">
+    <li><b><a href="https://daidouken.sub.jp/">大道芸研究会</a></b>大道商を勉強、伝承しようとしている研究会です。</li>
+    <li><b><a href="http://amuzing.hamazo.tv/">～愛夢人～幸せ宅配便！今日も元気！！</a></b>遠州喜楽座のメンバー、こまめさんのホームページです。</li>
+    <li><b>遠州喜楽座</b>浜松で唯一の大道芸のグループです。</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="maku"></div><div class="in"><b>楽し家舘助</b><a href="http://tanoshiyakansuke.web.fc2.com/index.html">前のホームページ</a><a href="#top">上へ戻る</a></div></footer>
+
+<script>
+{
+  const names='品川 川崎 神奈川 保土ヶ谷 戸塚 藤沢 平塚 大磯 小田原 箱根 三島 沼津 原 吉原 蒲原 由比 興津 江尻 府中 鞠子 岡部 藤枝 島田 金谷 日坂 掛川 袋井 見附 浜松 舞坂 新居 白須賀 二川 吉田 御油 赤坂 藤川 岡崎 池鯉鮒 鳴海 宮 桑名 四日市 石薬師 庄野 亀山 関 坂下 土山 水口 石部 草津 大津'.split(' ');
+  const cls={浜松:'home',平塚:'goal'};
+  document.getElementById('road').innerHTML='<li class="end">日本橋</li>'+names.map(n=>`<li class="${cls[n]||''}">${n}</li>`).join('')+'<li class="end">京都</li>';
+
+  // 動画は押したときだけ読み込む（ファイルを直接開いたときはYouTubeへ移動）
+  if(location.protocol.startsWith('http'))for(const a of document.querySelectorAll('.vid'))a.addEventListener('click',e=>{
+    if(a.querySelector('iframe'))return;
+    e.preventDefault();
+    const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1';
+    f.title=a.getAttribute('aria-label');f.allow='autoplay; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
+    a.replaceChildren(f);
+  });
+
+  const prices=['二千円','千五百円','千円','八百円','五百円','持ってけ！'];
+  const hero=document.getElementById('toy'),price=document.getElementById('price'),btn=document.getElementById('beat');
+  let i=0;
+  btn.addEventListener('click',()=>{
+    i=(i+1)%prices.length;
+    price.textContent=prices[i];
+    price.setAttribute('font-size',prices[i].length>4?50:60);
+    btn.textContent=i===prices.length-1?'もう一房':'叩いて、まける';
+    hero.classList.add('hit');setTimeout(()=>hero.classList.remove('hit'),110);
+  });
+}
+</script>
+</body>
+</html>
